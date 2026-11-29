@@ -828,5 +828,48 @@
    "pixabay:4737",
    "pixabay:381520"
   ]
+ },
+ {
+  "date": "2026-11-29T23:28+09:00",
+  "slot": "evening",
+  "category": "auction",
+  "topic": "경매로 집 샀는데 현관문 열고 들어가자마자 전 집주인이 버리고 간 짐을 함부로 버리면 벌금 폭탄 맞는 이유",
+  "title": "경매 낙찰 후 남은 짐 함부로 버리면 안 되는 이유",
+  "file": "20261129_2328_evening_경매_낙찰_후_남은_짐_함부로_버리면_안_되는_이유.mp4",
+  "video_id": "OvDi4J6fzMg",
+  "cta": "subscribe",
+  "publish_at": "2026-11-30T18:00:00+09:00",
+  "clips": [
+   "pixabay:20263",
+   "pixabay:18897",
+   "pixabay:186537",
+   "pixabay:198887",
+   "pixabay:294946",
+   "pixabay:197209",
+   "pixabay:120177",
+   "pixabay:257802",
+   "pixabay:129430"
+  ]
+ },
+ {
+  "date": "2026-11-29T23:41+09:00",
+  "slot": "night",
+  "category": "tax",
+  "topic": "아파트 사고팔 때 잔금 날짜 '6월 1일' 하루 차이로 일 년 치 보유세 다 뒤집어쓰는 이유",
+  "title": "보유세 폭탄 피하는 잔금 날짜 하루 차이",
+  "file": "20261129_2341_night_보유세_폭탄_피하는_잔금_날짜_하루_차이.mp4",
+  "video_id": "dZTNTuJfdMM",
+  "cta": "debate",
+  "publish_at": "2026-11-30T21:00:00+09:00",
+  "clips": [
+   "pixabay:172861",
+   "pixabay:141487",
+   "pixabay:51721",
+   "pixabay:123451",
+   "pixabay:12040",
+   "pixabay:371022",
+   "pixabay:349091",
+   "pixabay:172686"
+  ]
  }
 ]
