@@ -90,7 +90,7 @@ def _pexels(query, used, min_sec, key):
 SYNONYMS = {"puppy": "dog", "puppies": "dog", "doggy": "dog", "kitten": "cat", "kitty": "cat", "kittens": "cat"}
 SKIP_TAGS = {"cartoon", "animation", "illustration", "render", "3d"}
 ADJECTIVES = {"cute", "happy", "little", "small", "big", "beautiful", "young", "old", "calm", "cozy", "bright", "golden"}
-JUDGE_MAX = 8  # Gemini에게 한 번에 보여 줄 후보 수
+JUDGE_MAX = 10  # Gemini에게 한 번에 보여 줄 후보 수
 JUDGE_ROUNDS = 4  # 장면 하나에 판단 최대 횟수 (시간·무료 한도 보호)
 JUDGE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.5-flash"]
 
@@ -215,8 +215,25 @@ def _take(cand, used) -> str:
     raise requests.RequestException(f"영상 {h['id']} 받기 실패")
 
 
+PIXABAY_LANGS = {"en", "ko", "ja", "zh", "es", "de", "fr", "pt", "it", "ru", "th", "vi", "id", "tr", "nl", "pl", "sv"}
+
+
 def _lang(q: str) -> str:
-    return "ko" if re.search("[가-힣]", q) else "en"
+    """검색어 언어: 'es:검색어' 처럼 앞에 코드를 붙였으면 그 언어, 아니면 글자로 판단 (한글 · 가나 · 한자 · 그 외 영어)."""
+    m = re.match(r"([a-z]{2}):", q)
+    if m and m.group(1) in PIXABAY_LANGS:
+        return m.group(1)
+    if re.search("[가-힣]", q):
+        return "ko"
+    if re.search("[぀-ヿ]", q):
+        return "ja"
+    if re.search("[一-鿿]", q):
+        return "zh"
+    return "en"
+
+
+def _bare(q: str) -> str:
+    return re.sub(r"^[a-z]{2}:", "", q) if _lang(q) != "en" or re.match(r"en:", q) else q
 
 
 def _mixed_pool(queries: list[str], used, min_sec, key) -> list:
@@ -224,7 +241,7 @@ def _mixed_pool(queries: list[str], used, min_sec, key) -> list:
     lists = []
     for q in queries:
         try:
-            sc = _pixabay_cands(q, used, min_sec, key, strict=_lang(q) == "en", lang=_lang(q))
+            sc = _pixabay_cands(_bare(q), used, min_sec, key, strict=_lang(q) == "en", lang=_lang(q))
         except requests.RequestException as e:
             print(f"    pixabay 검색 실패({q}): {e}")
             continue

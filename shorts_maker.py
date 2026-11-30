@@ -37,6 +37,8 @@ def _ffmpeg() -> str:
 
 FFMPEG = _ffmpeg()
 FONT_FILE = BASE / "fonts" / "Pretendard-ExtraBold.otf"  # 프로젝트 내장 한글 폰트 (OFL, 어느 OS든 동일)
+FONT_NAME2 = "Black Han Sans"  # 제목 · 자막용 굵은 디스플레이 폰트 (OFL) — 쇼츠에서 멀리서도 또렷
+FONT_FILE2 = BASE / "fonts" / "BlackHanSans-Regular.ttf"
 FONT_NAME = "Pretendard ExtraBold"  # 기본 패밀리명(nameID 1) — Linux fontconfig는 "Pretendard"로 못 찾아 □로 깨짐
 DEFAULT_VOICE = "ko-KR-SunHiNeural"  # 남성: ko-KR-InJoonNeural
 PAUSE_SEC = 0.35   # 문장 사이 여백
@@ -108,7 +110,7 @@ def ass_escape(s: str) -> str:
     return s.replace("\\", "\\\\").replace("{", "(").replace("}", ")")
 
 
-def chunk_words(words, max_chars=11, max_words=3):
+def chunk_words(words, max_chars=12, max_words=3):
     """쇼츠식으로 2~3단어씩 끊어서 보여줌. 쉼표/마침표에서도 끊음."""
     chunks, cur = [], []
     for w in words:
@@ -178,13 +180,13 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{FONT_NAME},82,{YELLOW},&H00FFFFFF,&H60000000,&H80000000,0,0,0,0,100,100,0,0,1,3,3,5,70,70,0,1
-Style: Title,{FONT_NAME},60,&H00FFFFFF,&H00FFFFFF,&H70000000,&H80000000,0,0,0,0,100,100,-1,0,1,2,3,7,80,200,0,1
-Style: Hook,{FONT_NAME},112,&H00FFFFFF,&H00FFFFFF,&H50000000,&H70000000,0,0,0,0,100,100,-2,0,1,4,5,5,80,80,0,1
-Style: Label,{FONT_NAME},28,{YELLOW},&H00FFFFFF,&H70000000,&H80000000,0,0,0,0,100,100,4,0,1,1,2,7,80,80,0,1
+Style: Cap,{FONT_NAME2},76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,7,3,5,90,90,0,1
+Style: Title,{FONT_NAME2},72,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,5,3,7,80,150,0,1
+Style: Hook,{FONT_NAME2},128,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,8,4,5,80,80,0,1
+Style: Label,{FONT_NAME},30,{YELLOW},&H00FFFFFF,&H70000000,&H80000000,0,0,0,0,100,100,4,0,1,1,2,7,80,80,0,1
 Style: Shape,{FONT_NAME},10,&H00000000,&H00000000,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 Style: Mark,{FONT_NAME},34,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,1,0,1,2,0,3,60,60,0,1
-Style: Slogan,{FONT_NAME},56,&H00FFFFFF,&H00FFFFFF,&H60000000,&H80000000,0,0,0,0,100,100,0,0,1,2,3,5,60,60,0,1
+Style: Slogan,{FONT_NAME2},62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,5,3,5,60,60,0,1
 Style: Card,{FONT_NAME},84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,7,4,8,70,70,0,1
 Style: QNum,{FONT_NAME},60,{YELLOW},&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,4,0,1,5,2,8,90,90,0,1
 Style: Count,{FONT_NAME},300,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,0,0,0,0,100,100,0,0,1,12,6,5,40,40,0,1
@@ -213,7 +215,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                      f"\\fad(0,260)}}{_title_text(title, title_point)}")
         ts = ass_time(max(0.0, hook - 0.3))
         # 평소 제목: 왼쪽 정렬, 작은 노랑 라벨 + 짧은 노랑 선 + 흰 제목(핵심 말 노랑)
-        x, y = 80, 190
+        x, y = 80, 250
         if label:
             lines.append(f"Dialogue: 2,{ts},{t1},Label,,0,0,0,,{{\\an7\\move({x - 24},{y},{x},{y},0,260)"
                          f"\\fad(200,300)}}{ass_escape(label)}")
@@ -231,13 +233,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     lines.append(f"Dialogue: 2,{t0},{t1},Mark,,0,0,0,,{{\\an3\\pos({W - 60},{bar_y - 22})\\1a&H40&}}@buzirun")
     # 자막 자리 뒤만 은은하게 어둡게 (박스 없이도 밝은 배경에서 읽히게)
     lines.append(f"Dialogue: 0,{t0},{t1},Shape,,0,0,0,,{{\\an7\\pos(0,0)\\1a&HB4&\\blur70\\p1}}"
-                 f"m -100 1170 l {W + 100} 1170 {W + 100} 1490 -100 1490{{\\p0}}")
+                 f"m -100 1090 l {W + 100} 1090 {W + 100} 1420 -100 1420{{\\p0}}")
     # 마지막 2.6초: 슬로건 (제목처럼 흰 글씨 + '집을 산다'만 노랑, 짧은 노랑 선 위에)
     s0 = max(0.0, total - 2.6)
     fade = "\\fad(250,250)"
-    lines.append(f"Dialogue: 3,{ass_time(s0)},{t1},Shape,,0,0,0,,{{\\an8\\pos(518,1515)\\1c{GOLD}{fade}\\p1}}"
+    lines.append(f"Dialogue: 3,{ass_time(s0)},{t1},Shape,,0,0,0,,{{\\an8\\pos(518,1445)\\1c{GOLD}{fade}\\p1}}"
                  "m 0 0 l 44 0 44 4 0 4{\\p0}")
-    lines.append(f"Dialogue: 3,{ass_time(s0)},{t1},Slogan,,0,0,0,,{{\\an5\\move(540,1585,540,1570,0,300){fade}}}"
+    lines.append(f"Dialogue: 3,{ass_time(s0)},{t1},Slogan,,0,0,0,,{{\\an5\\move(540,1520,540,1505,0,300){fade}}}"
                  f"부지런한 사람이 {{\\c{GOLD}}}집을 산다")
     hide, low = set(), {}
     if quiz:
@@ -250,14 +252,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         for ci, chunk in enumerate(chunks):
             c_start = s_start + chunk[0][0]
             c_end = s_start + chunks[ci + 1][0][0] if ci + 1 < len(chunks) else s_end - 0.05
-            y = low.get(si, 1330)  # 슬로건(1560)보다 위
-            parts = []
-            for wi, (w_start, w_dur, text) in enumerate(chunk):
-                nxt = chunk[wi + 1][0] if wi + 1 < len(chunk) else w_start + w_dur
-                k = max(1, round((nxt - w_start) * 100))
-                parts.append(f"{{\\k{k}}}{ass_escape(text)}")
-            anim = f"{{\\an5\\pos(540,{y})\\fad(50,40)\\fscx90\\fscy90\\t(0,110,\\fscx100\\fscy100)}}"
-            lines.append(f"Dialogue: 1,{ass_time(c_start)},{ass_time(c_end)},Cap,,0,0,0,,{anim}{' '.join(parts)}")
+            y = low.get(si, 1250)  # 쇼츠 하단 UI(제목·채널명)와 슬로건(1505)보다 위
+            # 지금 읽는 단어만 노랑, 나머지는 흰색 (단어마다 이벤트 — 글자 폭이 같아 위치가 흔들리지 않음)
+            texts = [ass_escape(w[2]) for w in chunk]
+            for wi, (w_start, w_dur, _) in enumerate(chunk):
+                nxt = chunk[wi + 1][0] if wi + 1 < len(chunk) else None
+                e0 = s_start + w_start if wi else c_start
+                e1 = s_start + nxt if nxt is not None else c_end
+                body = " ".join(f"{{\\c{GOLD}}}{t}{{\\c&HFFFFFF&}}" if k == wi else t for k, t in enumerate(texts))
+                pop = "\\fscx90\\fscy90\\t(0,110,\\fscx100\\fscy100)" if wi == 0 else ""
+                lines.append(f"Dialogue: 1,{ass_time(e0)},{ass_time(max(e1, e0 + 0.05))},Cap,,0,0,0,,"
+                             f"{{\\an5\\pos(540,{y}){pop}}}{body}")
     return head + "\n".join(lines) + "\n"
 
 
@@ -265,10 +270,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def make_bg_clip(src: str | None, length: float, out: Path, idx: int):
     """1080x1920, 약간 확대 후 천천히 패닝 + 어둡게 + 비네팅."""
     # 시네마틱 톤: 살짝 S커브 대비 + 따뜻한 하이라이트/차가운 그림자 + 은은한 필름 그레인 + 비네팅
-    look = ("eq=brightness=-0.03:saturation=1.12:contrast=1.06,"
+    look = ("eq=brightness=-0.02:saturation=1.18:contrast=1.08,"
             "curves=all='0/0.02 0.25/0.21 0.5/0.5 0.75/0.79 1/0.98',"
             "colorbalance=rs=-0.03:bs=0.04:rh=0.04:bh=-0.03,"
-            "vignette=PI/5,noise=alls=4:allf=t,fps=30,format=yuv420p")
+            "unsharp=5:5:0.6:3:3:0.0,vignette=PI/5,noise=alls=3:allf=t,fps=30,format=yuv420p")
     if src:
         sx, sy = int(W * 1.12) // 2 * 2, int(H * 1.12) // 2 * 2
         base = f"scale={sx}:{sy}:force_original_aspect_ratio=increase:flags=lanczos,crop={sx}:{sy}"
@@ -497,6 +502,7 @@ def make_shorts(script: str, out_path, title: str = "", voice: str = DEFAULT_VOI
         (tmp / "subs.ass").write_text(build_ass(title, timeline, total, label, quiz, title_point), encoding="utf-8")
         (tmp / "fonts").mkdir()
         shutil.copy(FONT_FILE, tmp / "fonts" / FONT_FILE.name)
+        shutil.copy(FONT_FILE2, tmp / "fonts" / FONT_FILE2.name)
         bgm = pick_bgm(bgm_mood)
         cmd = [FFMPEG, "-y", "-i", "bg.mp4", "-i", "voice.wav"]
         vgraph = "[0:v]ass=subs.ass:fontsdir=fonts[v]"
@@ -512,7 +518,7 @@ def make_shorts(script: str, out_path, title: str = "", voice: str = DEFAULT_VOI
         agraph = pre + "".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0[a]" if len(mix) > 1 \
             else "[1:a]anull[a]"
         cmd += ["-filter_complex", f"{vgraph};{agraph}", "-map", "[v]", "-map", "[a]",
-                "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-tune", "film", "-pix_fmt", "yuv420p", "-r", str(FPS),
+                "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-tune", "film", "-pix_fmt", "yuv420p", "-r", str(FPS),
                 "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart", str(out_path)]
         run(cmd, cwd=tmp)
     print(f"영상 생성 완료: {out_path} ({media_duration(out_path):.1f}초)")

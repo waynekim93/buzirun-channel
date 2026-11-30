@@ -1,7 +1,7 @@
 """부지런 채널 완전 자동: 주제 선정(디스코드 아이디어 우선) → 사실 확인 → 대본 → 영상 → 예약 업로드 → 기록.
 투게독(togedog-channel) 코드를 복사해 고친 것 — 투게독과 저장소 · 계정 · 비밀값 모두 따로.
 
-  python autopilot.py --schedule        # 예약 대기열 채우기 (07:00 / 12:00 / 18:00 / 21:00 KST) — 자동 실행은 이것
+  python autopilot.py --schedule        # 예약 대기열 채우기 (12:00 / 18:00 / 20:00 / 22:00 KST) — 자동 실행은 이것
   python autopilot.py --plan            # 만들 회차 수만 출력
   python autopilot.py --no-upload       # 업로드 없이 1편 시험 제작
   python autopilot.py --category tax --topic "..."   # 카테고리 · 주제 지정
@@ -77,22 +77,31 @@ CATEGORIES = {
                "재미있는 비밀을 알려 주듯 생생하고 리듬감 있게",
                ["부동산상식", "부동산역사", "아파트", "재테크"], "재미"),
 }
+CATEGORIES["basics"] = (
+    "쉬운 부동산 상식 · 왜 그럴까 — 어렵지 않은 기본 상식과 '왜?': 한국에만 있는 전세 제도의 역사와 생긴 이유, "
+    "월세와 전세가 다른 이유, 보증금이란 무엇인가, 등기부등본은 뭘 적어 둔 문서인가, 아파트 분양과 청약이 생긴 이유, "
+    "평·제곱미터·전용면적·공급면적 차이, 재건축과 재개발 차이, 용적률·건폐율 뜻, 부동산 용어 쉬운 풀이",
+    FORMAT + "이 카테고리는 '뻔한 말 금지'보다 '쉽고 정확하게'가 우선: 부동산을 처음 접하는 사람이 "
+    "'아, 그래서 그렇구나' 하고 이해하게, 어려운 용어는 일상 비유로. 제도의 '역사·이유·원리' 중심. "
+    "연도 · 숫자가 확실하지 않으면 빼고 이야기 흐름으로. 투자 권유 금지.",
+    "친절한 선생님처럼 쉽고 또렷하게, 차분하지만 지루하지 않게",
+    ["부동산상식", "전세", "부동산기초", "내집마련"], "초보")
 LABELS = {"subscription": "청약·전월세", "contract": "계약·매매 상식", "tax": "세금·정책",
           "commercial": "건물·상가", "land": "토지", "auction": "경매·공매",
-          "landlord": "건물주의 세계", "trivia": "부동산 잡학"}
+          "landlord": "건물주의 세계", "trivia": "부동산 잡학", "basics": "쉬운 부동산 상식"}
 SLOTS = {
-    "morning": ("아침 7시. 출근길에 폰으로 보는 직장인 · 내 집 마련 준비하는 사람들",
-                {"subscription": 3, "contract": 2, "tax": 3, "commercial": 1, "land": 1, "auction": 2,
-                 "landlord": 2, "trivia": 2}),
     "noon": ("점심 12시. 점심시간에 잠깐 쉬며 가볍게 보는 직장인들",
-             {"subscription": 2, "contract": 2, "tax": 2, "commercial": 1, "land": 1, "auction": 2,
-              "landlord": 3, "trivia": 3}),
+             {"subscription": 3, "contract": 2, "tax": 2, "commercial": 1, "land": 1, "auction": 2,
+              "landlord": 3, "trivia": 3, "basics": 4}),
     "evening": ("저녁 6시. 퇴근길에 재테크 공부하는 사람들",
-                {"subscription": 2, "contract": 2, "tax": 2, "commercial": 2, "land": 2, "auction": 3,
-                 "landlord": 2, "trivia": 2}),
-    "night": ("밤 9시. 집에서 여유 있게 부동산 공부하는 사람들 · 투자 관심층",
-              {"subscription": 2, "contract": 1, "tax": 2, "commercial": 2, "land": 2, "auction": 3,
-               "landlord": 3, "trivia": 3}),
+                {"subscription": 3, "contract": 2, "tax": 2, "commercial": 2, "land": 2, "auction": 3,
+                 "landlord": 2, "trivia": 2, "basics": 3}),
+    "night": ("밤 8시. 저녁 먹고 폰으로 부동산 공부하는 사람들",
+              {"subscription": 3, "contract": 2, "tax": 2, "commercial": 2, "land": 2, "auction": 3,
+               "landlord": 3, "trivia": 3, "basics": 4}),
+    "late": ("밤 10시. 잠들기 전 집에서 여유 있게 부동산 공부하는 사람들 · 투자 관심층",
+             {"subscription": 3, "contract": 1, "tax": 2, "commercial": 2, "land": 2, "auction": 3,
+              "landlord": 3, "trivia": 3, "basics": 4}),
 }
 BASE_TAGS = ["부동산", "재테크", "내집마련", "부동산공부", "부동산상식", "부지런", "Shorts"]
 SUBSCRIBE = "https://www.youtube.com/@buzirun?sub_confirmation=1"
@@ -106,8 +115,12 @@ CTAS = {
     "save": ("마지막 문장은 '나중에 꼭 필요할 때 보시게 저장해 두세요' 같은 저장 유도.", 1),
     "none": ("마지막 문장은 따로 행동을 권하지 말고, 여운이 남는 한 줄 정리로 끝내기.", 1),
 }
-# 유튜브 예약 공개 시각 (KST) — 사용자 11/20 결정 07:00 / 12:00 / 18:00 / 21:00
-PUBLISH_TIMES = {"morning": (7, 0), "noon": (12, 0), "evening": (18, 0), "night": (21, 0)}
+# 모든 영상의 맨 마지막 문장 — 사용자 11/30: "구독하고 기본 부동산 상식 배워가요" 식으로 (표현만 바꿔 가며)
+FINAL_HOOKS = ["구독하고 기본 부동산 상식 배워가요", "구독하고 부동산 기본기 같이 배워가요",
+               "구독하면 매일 부동산 상식 하나씩 배워가요", "구독하고 쉬운 부동산 상식 매일 배워가요",
+               "구독하고 부동산 상식 부지런히 배워가요"]
+# 유튜브 예약 공개 시각 (KST) — 사용자 11/30 결정 12:00 / 18:00 / 20:00 / 22:00
+PUBLISH_TIMES = {"noon": (12, 0), "evening": (18, 0), "night": (20, 0), "late": (22, 0)}
 HORIZON = timedelta(hours=26)    # 이 시간 안에 공개될 회차만 미리 만듦
 LEAD = timedelta(minutes=25)     # 1편 제작·업로드 여유
 SECONDS = 35                     # 쇼츠는 끝까지 보는 비율이 노출에 중요 — 35초 안팎
@@ -127,11 +140,11 @@ def pick_category(slot: str, history: list[dict]) -> str:
 
 
 def current_slot(now: datetime) -> str:
-    if 4 <= now.hour < 10:
-        return "morning"
-    if 10 <= now.hour < 15:
+    if now.hour < 15:
         return "noon"
-    return "evening" if 15 <= now.hour < 19 else "night"
+    if now.hour < 19:
+        return "evening"
+    return "night" if now.hour < 21 else "late"
 
 
 def load_history() -> list[dict]:
@@ -191,7 +204,13 @@ def run_once(slot: str, topic: str | None, upload: bool, privacy: str, category:
     last_cta = history[-1].get("cta") if history else None
     pool = {k: v for k, v in CTAS.items() if k != last_cta}
     cta_key = random.choices(list(pool), weights=[w for _, w in pool.values()])[0]
-    cta = pool[cta_key][0]
+    final_hook = random.choice(FINAL_HOOKS)
+    if cta_key == "subscribe":  # 구독 권유가 마지막 문장으로 따로 붙으므로 중복 방지 → 한 줄 정리로 끝냄
+        cta = CTAS["none"][0]
+    else:
+        cta = pool[cta_key][0]
+    cta += (f" 그리고 그 뒤에 반드시 맨 마지막 문장으로 구독 유도 한 줄을 따로 붙일 것: \"{final_hook}.\" "
+            "(이 문장은 위 마무리와 별개의 마지막 문장이며, 그대로 또는 아주 조금만 바꿔서)")
     s = write_script(f"{topic}\n(채널 콘셉트: {PROFILE})\n(카테고리 지침: {guide})\n(마무리: {cta})"
                      + (f"\n(확인된 사실 — 숫자는 여기 있는 것만, [불확실]은 숫자 빼고:\n{facts})" if facts else
                         "\n(최신 기준을 확인할 수 없음 — 세율·한도·금액·기간·금리 같은 구체적 숫자와 '올해 바뀐' 같은 시점 단정은 "
@@ -240,7 +259,7 @@ def finish(record: dict, s: dict, out, upload: bool, privacy: str, publish_at, h
         desc = (f"{s.get('description', '')}\n\n"
                 f"🔔 구독하고 매일 부동산 지식 받기 👉 {SUBSCRIBE}\n\n"
                 + "\n".join(s["sentences"])
-                + "\n\n🏠 부지런한 사람이 집을 산다 — 매일 아침 7시 · 점심 12시 · 저녁 6시 · 밤 9시, 부동산 지식을 짧게\n"
+                + "\n\n🏠 부지런한 사람이 집을 산다 — 매일 점심 12시 · 저녁 6시 · 밤 8시 · 밤 10시, 부동산 지식을 짧게\n"
                 "청약 · 전월세 · 계약 · 세금 · 건물 · 토지 · 경매까지\n\n"
                 + DISCLAIMER + "\n\n" + " ".join("#" + t for t in hashtags))
         all_tags, n = [], 0

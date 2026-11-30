@@ -29,16 +29,18 @@ PROMPT = """너는 유튜브 쇼츠 대본 작가야. 주제: "{topic}"
   첫 단어는 반드시 장면의 주인공 명사 하나 (apartment, building, city, house, land, money, contract 등 — 형용사로 시작 금지).
   너무 어둡거나 추상적인 검색어(dark, particles, abstract, space)는 피할 것.
   사람 얼굴 클로즈업, 글자, 로고는 피할 것. 문장 내용에 어울리되 장면이 서로 다양하게.
-- scenes_alt: scenes와 같은 개수. 각 장면을 다른 말로 찾을 검색어 2개 [같은 장면의 다른 영어 표현, 한국어 검색어]
-  (예: "apartment complex aerial" → ["residential towers drone", "아파트 단지 항공"],
-  "contract signing pen" → ["document signature hand", "계약서 서명"]). 한국어는 2~3단어 명사 위주.
+- scenes_alt: scenes와 같은 개수. 각 장면을 다른 말·다른 언어로 찾을 검색어 4~5개
+  [같은 장면의 다른 영어 표현, 한국어, 중국어(간체), 일본어, (선택) 스페인어·독일어·프랑스어 중 하나 — 앞에 'es:' 'de:' 'fr:' 코드를 붙임]
+  (예: "apartment complex aerial" → ["residential towers drone", "아파트 단지 항공", "公寓楼 航拍", "マンション 空撮", "es:edificios residenciales"],
+  "contract signing pen" → ["document signature hand", "계약서 서명", "签合同", "契約 サイン", "de:Vertrag unterschreiben"]).
+  언어마다 검색어가 서로 다른 시각(전경 · 클로즈업 · 거리 · 사람 손 등)을 담아 다양한 영상이 나오게. 한국어·중국어·일본어는 2~3단어 명사 위주.
 
 JSON으로만 답해:
 {{"title": "영상 제목(25자 이내, 해시태그 없이)",
   "title_point": "제목 안에서 노란색으로 강조할 핵심 말 (제목에 그대로 있는 2~6글자, 예: '집을 못 받는')",
   "sentences": ["문장1", "문장2", ...],
   "scenes": ["english query 1", "english query 2", ...],
-  "scenes_alt": [["other english 1", "한국어 1"], ["other english 2", "한국어 2"], ...],
+  "scenes_alt": [["other english 1", "한국어 1", "中文 1", "日本語 1", "es:español 1"], ["other english 2", "한국어 2", "中文 2", "日本語 2", "de:Deutsch 2"], ...],
   "description": "영상 설명 2~3줄",
   "tags": ["태그1", "태그2", "태그3", "태그4", "태그5"]}}"""
 
