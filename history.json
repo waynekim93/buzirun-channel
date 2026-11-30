@@ -996,5 +996,47 @@
    "pixabay:135165",
    "pixabay:182170"
   ]
+ },
+ {
+  "date": "2026-11-30T23:45+09:00",
+  "slot": "night",
+  "category": "land",
+  "topic": "농사 지으려고 시골 땅 샀는데 도로가 없다고 허가가 안 나는 맹지 탈출하는 합법적 방법",
+  "title": "토지 매매 맹지 탈출하는 합법적 방법",
+  "file": "20261130_2345_night_토지_매매_맹지_탈출하는_합법적_방법.mp4",
+  "video_id": "3kZZTDuRSRI",
+  "cta": "debate",
+  "publish_at": "2026-12-01T20:00:00+09:00",
+  "clips": [
+   "pixabay:236160",
+   "pixabay:206692",
+   "pixabay:100583",
+   "pixabay:172469",
+   "pixabay:288000",
+   "pixabay:381413",
+   "pixabay:204668",
+   "pixabay:324906",
+   "pixabay:110722"
+  ]
+ },
+ {
+  "date": "2026-11-30T23:57+09:00",
+  "slot": "late",
+  "category": "trivia",
+  "topic": "아파트 단지 내에서 '101동'이 무조건 로열동일 줄 알고 샀다가 피눈물 흘리는 진짜 이유",
+  "title": "아파트 101동 샀다가 피눈물 흘리는 이유",
+  "file": "20261130_2357_late_아파트_101동_샀다가_피눈물_흘리는_이유.mp4",
+  "video_id": "j4hT7kLfJyw",
+  "cta": "subscribe",
+  "publish_at": "2026-12-01T22:00:00+09:00",
+  "clips": [
+   "pixabay:197339",
+   "pixabay:85429",
+   "pixabay:156157",
+   "pixabay:179458",
+   "pixabay:200249",
+   "pixabay:16401",
+   "pixabay:131161"
+  ]
  }
 ]
