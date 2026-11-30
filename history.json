@@ -891,5 +891,26 @@
    "pixabay:137250",
    "pixabay:155020"
   ]
+ },
+ {
+  "date": "2026-11-30T11:35+09:00",
+  "slot": "noon",
+  "category": "trivia",
+  "topic": "전 세계에서 오직 한국에만 '전세' 제도가 생긴 진짜 이유",
+  "title": "전세 제도가 한국에만 존재하는 진짜 이유",
+  "file": "20261130_1135_noon_전세_제도가_한국에만_존재하는_진짜_이유.mp4",
+  "video_id": "IowPsHAmGsI",
+  "cta": "debate",
+  "idea": "대한민국 전세의 역사",
+  "publish_at": "2026-12-01T12:00:00+09:00",
+  "clips": [
+   "pixabay:29301",
+   "pixabay:154140",
+   "pixabay:177347",
+   "pixabay:246184",
+   "pixabay:216021",
+   "pixabay:206315",
+   "pixabay:108529"
+  ]
  }
 ]
