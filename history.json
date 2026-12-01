@@ -1060,5 +1060,68 @@
    "pixabay:203251",
    "pixabay:327388"
   ]
+ },
+ {
+  "date": "2026-12-02T00:37+09:00",
+  "slot": "evening",
+  "category": "basics",
+  "topic": "부동산 광고에 나온 '평형' 믿고 샀다가 실제로 내 집이 된 면적을 보고 당황하는 진짜 이유",
+  "title": "분양가 깎아주는 평형 광고 믿었다가 당하는 진짜 이유",
+  "file": "20261202_0037_evening_분양가_깎아주는_평형_광고_믿었다가_당하는_진짜_이유.mp4",
+  "video_id": "TuIZN_H_R8U",
+  "cta": "none",
+  "publish_at": "2026-12-02T18:00:00+09:00",
+  "clips": [
+   "pixabay:380117",
+   "pixabay:135167",
+   "pixabay:190010",
+   "pixabay:149450",
+   "pixabay:136251",
+   "pixabay:27113",
+   "pixabay:137248",
+   "pixabay:42435",
+   "pixabay:552"
+  ]
+ },
+ {
+  "date": "2026-12-02T00:51+09:00",
+  "slot": "night",
+  "category": "commercial",
+  "topic": "상가 계약할 때 임대인이 '권리금은 우리가 모르는 일'이라며 발뺌할 때 세입자가 끝까지 다 받아내는 법",
+  "title": "상가 계약 권리금 모른다고 발뺌할 때 세입자가 받아내는 법",
+  "file": "20261202_0051_night_상가_계약_권리금_모른다고_발뺌할_때_세입자가_받아내는_법.mp4",
+  "video_id": "MS0wNKi-Qso",
+  "cta": "debate",
+  "publish_at": "2026-12-02T20:00:00+09:00",
+  "clips": [
+   "pixabay:30703",
+   "pixabay:27091",
+   "pixabay:219131",
+   "pixabay:3757",
+   "pixabay:272512",
+   "pixabay:4694",
+   "pixabay:243075"
+  ]
+ },
+ {
+  "date": "2026-12-02T01:03+09:00",
+  "slot": "late",
+  "category": "subscription",
+  "topic": "전세 만기 직전 집주인이 갑자기 연락을 안 받을 때 보증금을 안전하게 지키는 한 끗 차이 대처법",
+  "title": "전세 만기 직전 집주인이 잠수탔다면 당장 이것부터 하세요",
+  "file": "20261202_0103_late_전세_만기_직전_집주인이_잠수탔다면_당장_이것부터_하세요.mp4",
+  "video_id": "7KPGdiQAYYY",
+  "cta": "comment",
+  "publish_at": "2026-12-02T22:00:00+09:00",
+  "clips": [
+   "pixabay:387303",
+   "pixabay:79336",
+   "pixabay:736",
+   "pixabay:130645",
+   "pixabay:210140",
+   "pixabay:45914",
+   "pixabay:126558",
+   "pixabay:1028"
+  ]
  }
 ]
