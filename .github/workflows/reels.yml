@@ -49,6 +49,7 @@ jobs:
       R2_BUCKET: ${{ secrets.R2_BUCKET }}
       R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
       DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+      DISCORD_ALERT_CHANNEL: ${{ secrets.DISCORD_ALERT_CHANNEL }}
       DRY_RUN: ${{ inputs.dry_run }}
       LOOP: ${{ inputs.loop_minutes }}
       BF_MAX: ${{ inputs.backfill_max }}
