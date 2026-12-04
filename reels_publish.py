@@ -38,8 +38,13 @@ def call(method: str, path: str, **params) -> dict:
 
 def publish(meta: dict) -> str:
     uid = os.environ["IG_USER_ID"]
-    c = call("POST", f"{uid}/media", media_type="REELS", video_url=meta["video_url"], caption=meta["caption"],
-             share_to_feed="true")["id"]
+    base = dict(media_type="REELS", video_url=meta["video_url"], caption=meta["caption"], share_to_feed="true")
+    try:  # AI 음성 해설이라 'AI 정보' 라벨 (공식 changelog 2026-06-22: is_ai_generated). 거부되면 라벨 없이라도 게시
+        c = call("POST", f"{uid}/media", is_ai_generated="true", **base)["id"]
+        meta["ai_label"] = True
+    except RuntimeError as e:
+        print(f"⚠ AI 라벨 거부됨, 라벨 없이 게시: {e}")
+        c = call("POST", f"{uid}/media", **base)["id"]
     for _ in range(60):  # 최대 약 5분
         time.sleep(5)
         st = call("GET", c, fields="status_code,status")
@@ -49,7 +54,12 @@ def publish(meta: dict) -> str:
             raise RuntimeError(f"처리 실패: {st}")
     else:
         raise RuntimeError("영상 처리 시간 초과")
-    return call("POST", f"{uid}/media_publish", creation_id=c)["id"]
+    mid = call("POST", f"{uid}/media_publish", creation_id=c)["id"]
+    try:
+        print("AI 라벨:", call("GET", mid, fields="is_ai_generated").get("is_ai_generated"))
+    except Exception as e:
+        print("AI 라벨 확인 불가:", str(e)[:120])
+    return mid
 
 
 def main():
