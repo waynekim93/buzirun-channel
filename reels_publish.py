@@ -62,24 +62,44 @@ def publish(meta: dict) -> str:
     return mid
 
 
-def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--dry", action="store_true")
-    a = p.parse_args()
+def quota_left() -> int | None:
+    """인스타 API 24시간 게시 한도(보통 50개) 중 남은 개수. 확인 실패하면 None."""
+    try:
+        d = call("GET", f"{os.environ['IG_USER_ID']}/content_publishing_limit", fields="quota_usage,config")["data"][0]
+        return int(d["config"]["quota_total"]) - int(d["quota_usage"])
+    except Exception as e:
+        print("한도 확인 불가:", str(e)[:120])
+        return None
+
+
+def run_once(dry: bool) -> tuple[int, list[str]]:
+    """발행 시각이 된 것 올리기. (아직 남은 지난 영상 수, 실패 목록) 반환."""
     now = datetime.now(KST)
-    failed = []
-    for key in sorted(k for k in reels_r2.list_keys("buzirun/") if k.endswith(".json")):
+    failed, posted = [], []
+    items = []
+    for key in (k for k in reels_r2.list_keys("buzirun/") if k.endswith(".json")):
         meta = json.loads(reels_r2.get(key))
+        if reels_r2.get(f"buzirun/done/{meta['id']}") is None:
+            items.append((key, meta))
+    # 새 영상(정시 예약)이 먼저, 지난 영상(backfill_)은 그 뒤 — 한도를 새 영상이 못 쓰는 일 방지
+    items.sort(key=lambda x: (x[1]["id"].startswith("backfill_"), x[1]["publish_at"]))
+    left = quota_left()
+    print(f"대기 {len(items)}건 · 24시간 게시 한도 남음 {left}")
+    for key, meta in items:
         sid, at = meta["id"], datetime.fromisoformat(meta["publish_at"])
-        if reels_r2.get(f"buzirun/done/{sid}") is not None or at - now > EARLY:
+        backfill = sid.startswith("backfill_")
+        if at - now > EARLY:
             continue
-        if now - at > STALE:
+        if not backfill and now - at > STALE:
             print(f"⏭ {sid} 너무 늦어 건너뜀")
-            if not a.dry:
+            if not dry:
                 reels_r2.put(f"buzirun/done/{sid}", b"skipped-stale")
             continue
+        if left is not None and left <= 0:
+            print("⛔ 24시간 게시 한도 도달 — 나머지는 한도가 풀리면 이어서 올림")
+            break
         print(f"▶ {sid} {meta['title']}")
-        if a.dry:
+        if dry:
             print("  (dry) " + meta["video_url"])
             continue
         try:
@@ -91,11 +111,38 @@ def main():
         reels_r2.put(f"buzirun/done/{sid}", f"posted {media_id}".encode())
         for k in (meta["video_key"], key):
             reels_r2.delete(k)
+        if left is not None:
+            left -= 1
+        posted.append(meta["title"])
         print(f"✅ 릴스 게시 {media_id}")
-        alert.send(f"📸 인스타 릴스 게시 완료 — {meta['title']}")
-    if failed:
-        alert.send("📸 인스타 릴스 발행 실패 — " + " / ".join(failed))
-        raise SystemExit("❌ 릴스 실패 " + str(len(failed)) + "건")
+        if not backfill:
+            alert.send(f"📸 인스타 릴스 게시 완료 — {meta['title']}")
+    remaining = sum(1 for k, m in items if m["id"].startswith("backfill_")
+                    and reels_r2.get(f"buzirun/done/{m['id']}") is None)
+    return remaining, failed
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--dry", action="store_true")
+    p.add_argument("--loop", type=int, default=0, help="이 분 동안 1분마다 반복 (지난 영상 몰아 올리기용)")
+    a = p.parse_args()
+    end = time.time() + a.loop * 60
+    all_failed = []
+    while True:
+        t0 = time.time()
+        remaining, failed = run_once(a.dry)
+        all_failed += failed
+        if a.dry or not a.loop or remaining == 0 or time.time() + 60 > end:
+            break
+        if quota_left() == 0:
+            break
+        time.sleep(max(1, 60 - (time.time() - t0)))  # 1분에 한 편 정도 속도
+    if a.loop and not a.dry:
+        alert.send(f"📸 지난 영상 릴스 몰아 올리기 끝 — 남은 {remaining}편" + (f", 실패 {len(all_failed)}건" if all_failed else ""))
+    if all_failed:
+        alert.send("📸 인스타 릴스 발행 실패 — " + " / ".join(all_failed))
+        raise SystemExit("❌ 릴스 실패 " + str(len(all_failed)) + "건")
 
 
 if __name__ == "__main__":
