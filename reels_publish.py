@@ -23,6 +23,8 @@ import reels_r2
 KST = timezone(timedelta(hours=9))
 API = "https://graph.facebook.com/v23.0"
 EARLY = timedelta(minutes=3)   # 정각보다 이만큼 일찍 와도 발행
+BF_MAX = -1     # 지난 영상(backfill_) 이번 실행에서 올릴 최대 편수 (-1 = 제한 없음, 0 = 안 올림)
+BF_POSTED = 0
 STALE = timedelta(hours=6)     # 이보다 늦은 건 올리지 않고 건너뜀 (엉뚱한 시간대 방지)
 
 
@@ -74,6 +76,7 @@ def quota_left() -> int | None:
 
 def run_once(dry: bool) -> tuple[int, list[str]]:
     """발행 시각이 된 것 올리기. (아직 남은 지난 영상 수, 실패 목록) 반환."""
+    global BF_POSTED
     now = datetime.now(KST)
     failed, posted = [], []
     items = []
@@ -94,6 +97,8 @@ def run_once(dry: bool) -> tuple[int, list[str]]:
             print(f"⏭ {sid} 너무 늦어 건너뜀")
             if not dry:
                 reels_r2.put(f"buzirun/done/{sid}", b"skipped-stale")
+            continue
+        if backfill and 0 <= BF_MAX <= BF_POSTED:
             continue
         if left is not None and left <= 0:
             print("⛔ 24시간 게시 한도 도달 — 나머지는 한도가 풀리면 이어서 올림")
@@ -117,6 +122,8 @@ def run_once(dry: bool) -> tuple[int, list[str]]:
         if left is not None:
             left -= 1
         posted.append(meta["title"])
+        if backfill:
+            BF_POSTED += 1
         print(f"✅ 릴스 게시 {media_id}")
         if not backfill:
             alert.send(f"📸 인스타 릴스 게시 완료 — {meta['title']}")
@@ -129,7 +136,10 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--dry", action="store_true")
     p.add_argument("--loop", type=int, default=0, help="이 분 동안 1분마다 반복 (지난 영상 몰아 올리기용)")
+    p.add_argument("--backfill-max", type=int, default=-1, help="지난 영상은 이번 실행에서 최대 이 편수만 (0이면 안 올림)")
     a = p.parse_args()
+    global BF_MAX
+    BF_MAX = a.backfill_max
     end = time.time() + a.loop * 60
     all_failed = []
     while True:
@@ -138,7 +148,7 @@ def main():
         all_failed += failed
         if any("request limit" in f for f in failed):
             break
-        if a.dry or not a.loop or remaining == 0 or time.time() + 60 > end:
+        if a.dry or not a.loop or remaining == 0 or 0 <= BF_MAX <= BF_POSTED or time.time() + 60 > end:
             break
         if quota_left() == 0:
             break
