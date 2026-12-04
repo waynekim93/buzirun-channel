@@ -136,6 +136,8 @@ def main():
         t0 = time.time()
         remaining, failed = run_once(a.dry)
         all_failed += failed
+        if any("request limit" in f for f in failed):
+            break
         if a.dry or not a.loop or remaining == 0 or time.time() + 60 > end:
             break
         if quota_left() == 0:
