@@ -24,4 +24,4 @@ jobs:
           python-version: "3.12"
       - run: |
           if [ "$TEST" = "true" ]; then python alert.py "🔔 (시험) 릴스 알림 연결 확인"; exit 0; fi
-          python alert.py "🔔 오늘 12시 첫 자동 릴스가 올라갔는지 확인하세요! 인스타 @buzirun_youtube 확인 후 Claude에게 '부지런 릴스 확인'이라고 말하면 점검해 드립니다."
+          python alert.py "🔔 오늘 12시 첫 자동 릴스가 올라갔는지 확인하세요! 인스타 @buzirun.app 확인 후 Claude에게 '부지런 릴스 확인'이라고 말하면 점검해 드립니다."
