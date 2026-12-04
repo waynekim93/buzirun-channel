@@ -171,3 +171,19 @@ jobs:
           path: output/*.mp4
           retention-days: 2
           if-no-files-found: ignore
+
+      # 📸 인스타 릴스용 사본 준비 (R2 에 올려 둠). 맨 마지막 단계 + continue-on-error 라 실패해도 유튜브 업로드 · 작업 결과에 영향 없음.
+      # R2 비밀값이 없으면 아무것도 안 함.
+      - name: Stage Instagram reels
+        if: always() && steps.plan.outputs.count != '0' && inputs.dry_run != true
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
+        run: |
+          if [ -z "$R2_ACCESS_KEY_ID" ]; then echo "R2 비밀값 없음 — 릴스 준비 건너뜀"; exit 0; fi
+          python reels_stage.py

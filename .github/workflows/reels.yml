@@ -1,0 +1,54 @@
+name: buzirun reels
+
+# 📸 인스타 릴스 발행 — 유튜브 autopilot 과 완전히 별개 워크플로우.
+# R2 대기열(reels_stage 가 autopilot 끝에서 채움)에서 발행 시각이 된 영상을 올린다.
+# 12:00 / 18:00 / 20:00 / 22:00 KST 직전(-2분)에 돌고, 30분 뒤 예비로 한 번 더 (이미 올린 건 건너뜀).
+on:
+  schedule:
+    - cron: "58 2 * * *"   # KST 11:58
+    - cron: "28 3 * * *"   # KST 12:28 예비
+    - cron: "58 8 * * *"   # KST 17:58
+    - cron: "28 9 * * *"   # KST 18:28 예비
+    - cron: "58 10 * * *"  # KST 19:58
+    - cron: "28 11 * * *"  # KST 20:28 예비
+    - cron: "58 12 * * *"  # KST 21:58
+    - cron: "28 13 * * *"  # KST 22:28 예비
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "올리지 않고 무엇을 올릴지만 출력"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reels
+  cancel-in-progress: false
+
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+      R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
+      DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publish reels
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ] || [ -z "$R2_ACCESS_KEY_ID" ]; then echo "인스타/R2 비밀값 아직 없음 — 건너뜀"; exit 0; fi
+          pip install -q requests==2.34.2
+          if [ "$DRY_RUN" = "true" ]; then python reels_publish.py --dry; else python reels_publish.py; fi
