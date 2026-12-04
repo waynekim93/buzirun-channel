@@ -11,6 +11,11 @@ import urllib.parse
 
 import requests
 
+# PowerShell 로 등록한 비밀값 앞에 붙는 보이지 않는 글자(BOM) · 공백 제거
+for _k in list(os.environ):
+    if _k.startswith(("R2_", "IG_")):
+        os.environ[_k] = os.environ[_k].replace("﻿", "").strip()
+
 BUCKET = os.environ.get("R2_BUCKET") or "buzirun-reels"
 
 

@@ -13,6 +13,11 @@ from datetime import datetime, timedelta, timezone
 import requests
 
 import alert
+
+# PowerShell 로 등록한 비밀값 앞에 붙는 보이지 않는 글자(BOM) · 공백 제거
+for _k in list(os.environ):
+    if _k.startswith(("R2_", "IG_")):
+        os.environ[_k] = os.environ[_k].replace("﻿", "").strip()
 import reels_r2
 
 KST = timezone(timedelta(hours=9))
