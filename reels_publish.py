@@ -107,6 +107,9 @@ def run_once(dry: bool) -> tuple[int, list[str]]:
         except Exception as e:
             print(f"❌ {sid}: {e}")
             failed.append(f"{sid} {str(e)[:150]}")
+            if '"code": 4' in str(e) or "request limit" in str(e):  # 앱 호출 한도: 계속 두드려도 소용없음 → 중단, 다음 실행에서 이어서
+                print("⛔ 인스타 호출 한도(#4) — 잠시 쉬고 다음 실행에서 이어 올림")
+                break
             continue
         reels_r2.put(f"buzirun/done/{sid}", f"posted {media_id}".encode())
         for k in (meta["video_key"], key):
