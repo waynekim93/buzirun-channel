@@ -1399,5 +1399,69 @@
    "pixabay:83870",
    "pixabay:243908"
   ]
+ },
+ {
+  "date": "2026-12-05T23:27+09:00",
+  "slot": "evening",
+  "category": "commercial",
+  "topic": "외관 사진 한 장으로 '진짜 돈 버는 건물'인지 단번에 구별하는 법",
+  "title": "상가 건물 외관 사진만 봐도 공실 피합니다",
+  "file": "20261205_2327_evening_상가_건물_외관_사진만_봐도_공실_피합니다.mp4",
+  "video_id": "hQPVmsGqv9I",
+  "cta": "comment",
+  "idea": "댓글에 건물 사진으로 자기의 건물을 자랑해봐요!",
+  "publish_at": "2026-12-06T18:00:00+09:00",
+  "clips": [
+   "pixabay:47179",
+   "pixabay:297",
+   "pixabay:148500",
+   "pixabay:141188",
+   "pixabay:4593",
+   "pixabay:2502",
+   "pixabay:12317",
+   "pixabay:216951",
+   "pixabay:58151"
+  ]
+ },
+ {
+  "date": "2026-12-05T23:47+09:00",
+  "slot": "night",
+  "category": "tax",
+  "topic": "부모님이 물려준 시골집 '이 한 채' 때문에 멀쩡한 내 아파트 팔 때 양도세 비과세 날아가는 진짜 이유",
+  "title": "양도세 비과세 털리는 상속 시골집 함정",
+  "file": "20261205_2347_night_양도세_비과세_털리는_상속_시골집_함정.mp4",
+  "video_id": "J9k2IUXVMbY",
+  "cta": "debate",
+  "publish_at": "2026-12-06T20:00:00+09:00",
+  "clips": [
+   "pixabay:227036",
+   "pixabay:20122",
+   "pixabay:172667",
+   "pixabay:234706",
+   "pixabay:268230",
+   "pixabay:221593",
+   "pixabay:22841"
+  ]
+ },
+ {
+  "date": "2026-12-06T00:00+09:00",
+  "slot": "late",
+  "category": "contract",
+  "topic": "아파트 계약할 때 종이 계약서 대신 '이것'으로 작성해야 주담대 금리 깎이고 수백만 원 아끼는 이유",
+  "title": "아파트 계약 종이로 하면 손해 보는 대출 금리 비밀",
+  "file": "20261206_0000_late_아파트_계약_종이로_하면_손해_보는_대출_금리_비밀.mp4",
+  "video_id": "qnbwkeOP4jw",
+  "cta": "subscribe",
+  "publish_at": "2026-12-06T22:00:00+09:00",
+  "clips": [
+   "pixabay:130209",
+   "pixabay:4731",
+   "pixabay:177850",
+   "pixabay:108530",
+   "pixabay:11862",
+   "pixabay:64383",
+   "pixabay:100344",
+   "pixabay:115610"
+  ]
  }
 ]
