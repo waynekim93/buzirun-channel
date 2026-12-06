@@ -1484,5 +1484,70 @@
    "pixabay:383837",
    "pixabay:51840"
   ]
+ },
+ {
+  "date": "2026-12-06T23:22+09:00",
+  "slot": "evening",
+  "category": "basics",
+  "topic": "똑같은 84㎡인데 오피스텔 들어가 보면 아파트보다 훨씬 좁아 보이는 진짜 이유",
+  "title": "오피스텔 84㎡ 아파트보다 훨씬 좁은 숨은 이유",
+  "file": "20261206_2322_evening_오피스텔_84㎡_아파트보다_훨씬_좁은_숨은_이유.mp4",
+  "video_id": "rCE_EjpN7lM",
+  "cta": "none",
+  "publish_at": "2026-12-07T18:00:00+09:00",
+  "clips": [
+   "pixabay:24136",
+   "pixabay:29344",
+   "pixabay:247213",
+   "pixabay:43731",
+   "pixabay:88569",
+   "pixabay:7376",
+   "pixabay:15230",
+   "pixabay:204490",
+   "pixabay:53701",
+   "pixabay:51851"
+  ]
+ },
+ {
+  "date": "2026-12-06T23:45+09:00",
+  "slot": "night",
+  "category": "tax",
+  "topic": "생애 최초로 아파트 사고 취득세 수백만 원 할인받았다가 '이 행동' 때문에 도로 다 토해내는 진짜 이유",
+  "title": "취득세 감면 아파트 수백만 원 토해내는 실수",
+  "file": "20261206_2345_night_취득세_감면_아파트_수백만_원_토해내는_실수.mp4",
+  "video_id": "BPF1-EMCjys",
+  "cta": "comment",
+  "publish_at": "2026-12-07T20:00:00+09:00",
+  "clips": [
+   "pixabay:377376",
+   "pixabay:50625",
+   "pixabay:1651",
+   "pixabay:42305",
+   "pixabay:252256",
+   "pixabay:219337",
+   "pixabay:87593",
+   "pixabay:240315",
+   "pixabay:2337"
+  ]
+ },
+ {
+  "date": "2026-12-06T23:59+09:00",
+  "slot": "late",
+  "category": "commercial",
+  "topic": "상가 계약할 때 임대인이 '재건축 계획' 특약을 넣자고 할 때 덥석 서명하면 권리금 1원도 못 받고 쫓겨나는 진짜 이유",
+  "title": "상가 재건축 특약 서명 시 권리금 다 날리는 이유",
+  "file": "20261206_2359_late_상가_재건축_특약_서명_시_권리금_다_날리는_이유.mp4",
+  "video_id": "WA1hcVhaYe0",
+  "cta": "debate",
+  "publish_at": "2026-12-07T22:00:00+09:00",
+  "clips": [
+   "pixabay:1887",
+   "pixabay:107243",
+   "pixabay:10877",
+   "pixabay:211848",
+   "pixabay:3758",
+   "pixabay:126846",
+   "pixabay:230248"
+  ]
  }
 ]
