@@ -1656,5 +1656,69 @@
    "pixabay:261198",
    "pixabay:154852"
   ]
+ },
+ {
+  "date": "2026-12-08T23:36+09:00",
+  "slot": "evening",
+  "category": "commercial",
+  "topic": "상가 계약할 때 '제1종'과 '제2종' 근린생활시설 차이 모르고 계약했다가 영업 신고 거부당해 인테리어비 몽땅 날리는 진짜 이유",
+  "title": "상가 계약 1종 2종 모르면 인테리어비 다 날립니다",
+  "file": "20261208_2336_evening_상가_계약_1종_2종_모르면_인테리어비_다_날립니다.mp4",
+  "video_id": "STqNr0Qfq38",
+  "cta": "subscribe",
+  "publish_at": "2026-12-09T18:00:00+09:00",
+  "clips": [
+   "pixabay:28207",
+   "pixabay:27096",
+   "pixabay:7261",
+   "pixabay:44005",
+   "pixabay:131033",
+   "pixabay:2988",
+   "pixabay:2340",
+   "pixabay:25911"
+  ]
+ },
+ {
+  "date": "2026-12-08T23:49+09:00",
+  "slot": "night",
+  "category": "tax",
+  "topic": "주택담보대출 승인받고 잔금 치르기 직전에 '이 행동' 하나 했다가 대출 취소되고 계약금 몽땅 날리는 진짜 이유",
+  "title": "주택담보대출 승인 후 잔금 직전 절대 하면 안 되는 실수",
+  "file": "20261208_2349_night_주택담보대출_승인_후_잔금_직전_절대_하면_안_되는_실수.mp4",
+  "video_id": "GH6MaHAQ5KI",
+  "cta": "comment",
+  "publish_at": "2026-12-09T20:00:00+09:00",
+  "clips": [
+   "pixabay:1334",
+   "pixabay:269529",
+   "pixabay:136284",
+   "pixabay:1046",
+   "pixabay:36705",
+   "pixabay:9490",
+   "pixabay:34478",
+   "pixabay:35932",
+   "pixabay:186252"
+  ]
+ },
+ {
+  "date": "2026-12-09T00:01+09:00",
+  "slot": "late",
+  "category": "landlord",
+  "topic": "꼬마빌딩 건물주가 월세 10만 원 깎아주는 건 죽어도 안 하면서 '3달 공짜 월세'는 쿨하게 퍼주는 반전 이유",
+  "title": "상가 월세 깎아주기 싫어하는 건물주 속마음",
+  "file": "20261209_0001_late_상가_월세_깎아주기_싫어하는_건물주_속마음.mp4",
+  "video_id": "FFot4YaECEA",
+  "cta": "save",
+  "publish_at": "2026-12-09T22:00:00+09:00",
+  "clips": [
+   "pixabay:29459",
+   "pixabay:19685",
+   "pixabay:51592",
+   "pixabay:264521",
+   "pixabay:2777",
+   "pixabay:6388",
+   "pixabay:130213",
+   "pixabay:256482"
+  ]
  }
 ]
