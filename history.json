@@ -1742,5 +1742,67 @@
    "pixabay:27197",
    "pixabay:32862"
   ]
+ },
+ {
+  "date": "2026-12-10T00:10+09:00",
+  "slot": "evening",
+  "category": "auction",
+  "topic": "경매 아파트에 '유치권 행사 중' 플래카드 걸려 있어 다들 피할 때 경매 고수들이 오히려 헐값에 낙찰받는 숨은 비밀",
+  "title": "경매 유치권 현수막 보고 도망치면 손해인 이유",
+  "file": "20261210_0010_evening_경매_유치권_현수막_보고_도망치면_손해인_이유.mp4",
+  "video_id": "o1vgwtcOfvw",
+  "cta": "debate",
+  "publish_at": "2026-12-10T18:00:00+09:00",
+  "clips": [
+   "pixabay:34601",
+   "pixabay:333781",
+   "pixabay:22519",
+   "pixabay:42748",
+   "pixabay:784",
+   "pixabay:32849",
+   "pixabay:184",
+   "pixabay:47743"
+  ]
+ },
+ {
+  "date": "2026-12-10T00:29+09:00",
+  "slot": "night",
+  "category": "contract",
+  "topic": "아파트 가계약금만 보냈는데 집주인이 갑자기 계약 깨자고 할 때 가계약금이 아니라 '계약금 전체'의 2배를 받아내야 하는 진짜 이유",
+  "title": "아파트 가계약금 파기 당했을 때 두 배 받는 법",
+  "file": "20261210_0029_night_아파트_가계약금_파기_당했을_때_두_배_받는_법.mp4",
+  "video_id": "WlQrPbLcpnA",
+  "cta": "none",
+  "publish_at": "2026-12-10T20:00:00+09:00",
+  "clips": [
+   "pixabay:247069",
+   "pixabay:50621",
+   "pixabay:28869",
+   "pixabay:83874",
+   "pixabay:103",
+   "pixabay:3145",
+   "pixabay:65252",
+   "pixabay:200935"
+  ]
+ },
+ {
+  "date": "2026-12-10T00:47+09:00",
+  "slot": "late",
+  "category": "trivia",
+  "topic": "전 세계에서 오직 한국 아파트에만 베란다에 '통유리 창문'을 둘러치게 된 반전 역사",
+  "title": "아파트 베란다 통유리 창문 숨겨진 반전 역사",
+  "file": "20261210_0047_late_아파트_베란다_통유리_창문_숨겨진_반전_역사.mp4",
+  "video_id": "5QrAPjxuPQo",
+  "cta": "subscribe",
+  "publish_at": "2026-12-10T22:00:00+09:00",
+  "clips": [
+   "pixabay:37743",
+   "pixabay:57922",
+   "pixabay:327894",
+   "pixabay:387100",
+   "pixabay:85350",
+   "pixabay:7425",
+   "pixabay:221782"
+  ]
  }
 ]
