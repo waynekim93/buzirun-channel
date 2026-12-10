@@ -1825,5 +1825,66 @@
    "pixabay:53042",
    "pixabay:131195"
   ]
+ },
+ {
+  "date": "2026-12-11T00:10+09:00",
+  "slot": "evening",
+  "category": "auction",
+  "topic": "경매 낙찰받고 안 나가는 전 집주인 때문에 수백만 원 들여 명도소송 안 하고 '이 신청' 하나로 며칠 만에 집 비우게 만드는 한 끗 차이",
+  "title": "경매 낙찰 후 안 나가면 명도소송 대신 이 신청",
+  "file": "20261211_0010_evening_경매_낙찰_후_안_나가면_명도소송_대신_이_신청.mp4",
+  "video_id": "PMK871j5YCc",
+  "cta": "debate",
+  "publish_at": "2026-12-11T18:00:00+09:00",
+  "clips": [
+   "pixabay:217083",
+   "pixabay:159024",
+   "pixabay:66667",
+   "pixabay:41520",
+   "pixabay:50043",
+   "pixabay:46284",
+   "pixabay:95227"
+  ]
+ },
+ {
+  "date": "2026-12-11T00:21+09:00",
+  "slot": "night",
+  "category": "basics",
+  "topic": "똑같이 오래된 동네 헐고 새 아파트 짓는데 '재건축'과 '재개발' 한 끗 차이로 세입자 보상금 1원도 못 받고 쫓겨나는 진짜 이유",
+  "title": "세입자라면 재개발 재건축 차이 모르면 보상금 0원 됩니다",
+  "file": "20261211_0021_night_세입자라면_재개발_재건축_차이_모르면_보상금_0원_됩니다.mp4",
+  "video_id": "SHruMUQUSQE",
+  "cta": "subscribe",
+  "publish_at": "2026-12-11T20:00:00+09:00",
+  "clips": [
+   "pixabay:53260",
+   "pixabay:15421",
+   "pixabay:220909",
+   "pixabay:50044",
+   "pixabay:44622",
+   "pixabay:67201",
+   "pixabay:140421"
+  ]
+ },
+ {
+  "date": "2026-12-11T00:28+09:00",
+  "slot": "late",
+  "category": "auction",
+  "topic": "경매 아파트에 '대지권 미등기' 적혀 있어서 다들 피할 때 경매 고수들이 헐값에 덥석 낙찰받는 반전 이유",
+  "title": "경매 대지권 미등기 아파트 헐값 낙찰의 비밀",
+  "file": "20261211_0028_late_경매_대지권_미등기_아파트_헐값_낙찰의_비밀.mp4",
+  "video_id": "27wDHZpaYpA",
+  "cta": "comment",
+  "publish_at": "2026-12-11T22:00:00+09:00",
+  "clips": [
+   "pixabay:86718",
+   "pixabay:120417",
+   "pixabay:27094",
+   "pixabay:128972",
+   "pixabay:215424",
+   "pixabay:336755",
+   "pixabay:206779",
+   "pixabay:123938"
+  ]
  }
 ]
