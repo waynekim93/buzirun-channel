@@ -1907,5 +1907,70 @@
    "pixabay:117136",
    "pixabay:63771"
   ]
+ },
+ {
+  "date": "2026-12-12T00:02+09:00",
+  "slot": "evening",
+  "category": "commercial",
+  "topic": "상가 계약할 때 건물주가 내미는 '제소전화해' 신청에 덜컥 도장 찍었다가 재판 한번 못 해보고 쫓겨나는 진짜 이유",
+  "title": "상가 계약 제소전화해 도장 찍으면 쫓겨나는 이유",
+  "file": "20261212_0002_evening_상가_계약_제소전화해_도장_찍으면_쫓겨나는_이유.mp4",
+  "video_id": "XpQuqxWq5DI",
+  "cta": "none",
+  "publish_at": "2026-12-12T18:00:00+09:00",
+  "clips": [
+   "pixabay:206778",
+   "pixabay:198890",
+   "pixabay:198901",
+   "pixabay:62383",
+   "pixabay:153986",
+   "pixabay:337691",
+   "pixabay:134436",
+   "pixabay:210573"
+  ]
+ },
+ {
+  "date": "2026-12-12T00:13+09:00",
+  "slot": "night",
+  "category": "subscription",
+  "topic": "전세 보증금 올려주고 '재계약서' 새로 썼다가 이전 보증금까지 순위 밀려 몽땅 날리는 진짜 이유",
+  "title": "전세 재계약서 새로 썼다가 보증금 몽땅 날리는 이유",
+  "file": "20261212_0013_night_전세_재계약서_새로_썼다가_보증금_몽땅_날리는_이유.mp4",
+  "video_id": "_6WFW0kFqZU",
+  "cta": "comment",
+  "publish_at": "2026-12-12T20:00:00+09:00",
+  "clips": [
+   "pixabay:170117",
+   "pixabay:212509",
+   "pixabay:47516",
+   "pixabay:36888",
+   "pixabay:215751",
+   "pixabay:35003",
+   "pixabay:107264",
+   "pixabay:209855",
+   "pixabay:198898"
+  ]
+ },
+ {
+  "date": "2026-12-12T00:23+09:00",
+  "slot": "late",
+  "category": "trivia",
+  "topic": "옛날엔 걸리면 과태료 맞던 아파트 '베란다 확장'이 어느 날 갑자기 전면 합법이 된 진짜 역사적 이유",
+  "title": "아파트 베란다 확장 불법이던 이유",
+  "file": "20261212_0023_late_아파트_베란다_확장_불법이던_이유.mp4",
+  "video_id": "JZuHGnDGAZ8",
+  "cta": "save",
+  "publish_at": "2026-12-12T22:00:00+09:00",
+  "clips": [
+   "pixabay:34476",
+   "pixabay:23848",
+   "pixabay:91769",
+   "pixabay:47889",
+   "pixabay:91768",
+   "pixabay:188058",
+   "pixabay:223892",
+   "pixabay:125777",
+   "pixabay:149936"
+  ]
  }
 ]
