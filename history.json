@@ -2239,5 +2239,67 @@
    "pixabay:123944",
    "pixabay:74506"
   ]
+ },
+ {
+  "date": "2026-12-16T00:10+09:00",
+  "slot": "evening",
+  "category": "contract",
+  "topic": "아파트 잔금 치르는 날 은행 송금 한도 때문에 대출금 못 보내서 계약 파기 위기에 몰렸을 때 1분 만에 해결하는 법",
+  "title": "아파트 잔금 날 송금 한도 막히면 계약 파기?",
+  "file": "20261216_0010_evening_아파트_잔금_날_송금_한도_막히면_계약_파기.mp4",
+  "video_id": "sjCV_Xq1UsQ",
+  "cta": "none",
+  "publish_at": "2026-12-16T18:00:00+09:00",
+  "clips": [
+   "pixabay:4853",
+   "pixabay:205218",
+   "pixabay:148311",
+   "pixabay:1058",
+   "pixabay:31806",
+   "pixabay:2287",
+   "pixabay:86774",
+   "pixabay:212404"
+  ]
+ },
+ {
+  "date": "2026-12-16T00:19+09:00",
+  "slot": "night",
+  "category": "landlord",
+  "topic": "꼬마빌딩 건물주가 월세 1원도 안 깎아주면서 관리비는 터무니없이 높게 잡는 진짜 이유",
+  "title": "상가 월세 안 깎아주면서 관리비만 높이는 진짜 이유",
+  "file": "20261216_0019_night_상가_월세_안_깎아주면서_관리비만_높이는_진짜_이유.mp4",
+  "video_id": "E-b_C2Rp0fQ",
+  "cta": "subscribe",
+  "publish_at": "2026-12-16T20:00:00+09:00",
+  "clips": [
+   "pixabay:1383",
+   "pixabay:215189",
+   "pixabay:174007",
+   "pixabay:164603",
+   "pixabay:215239",
+   "pixabay:223171"
+  ]
+ },
+ {
+  "date": "2026-12-16T00:29+09:00",
+  "slot": "late",
+  "category": "auction",
+  "topic": "경매 아파트 낙찰받고 잔금 다 치렀는데 갑자기 관리사무소에서 수백만 원짜리 체납 관리비를 내놓으라고 할 때 1원도 안 내도 되는 법적 한 끗 차이",
+  "title": "경매 낙찰 후 관리비 폭탄, 1원도 안 내는 한 끗 차이",
+  "file": "20261216_0029_late_경매_낙찰_후_관리비_폭탄,_1원도_안_내는_한_끗_차이.mp4",
+  "video_id": "c7FCouRcgWc",
+  "cta": "comment",
+  "publish_at": "2026-12-16T22:00:00+09:00",
+  "clips": [
+   "pixabay:162047",
+   "pixabay:87194",
+   "pixabay:187399",
+   "pixabay:122",
+   "pixabay:200666",
+   "pixabay:69952",
+   "pixabay:50628",
+   "pixabay:1027",
+   "pixabay:69628"
+  ]
  }
 ]
