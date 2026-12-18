@@ -2485,5 +2485,69 @@
    "pixabay:129742",
    "pixabay:91744"
   ]
+ },
+ {
+  "date": "2026-12-18T23:15+09:00",
+  "slot": "evening",
+  "category": "subscription",
+  "topic": "월세 계약서 특약에 '세액공제 금지' 적어놨어도 연말정산 때 수십만 원 몽땅 환급받아낼 수 있는 반전 이유",
+  "title": "월세 세액공제 금지 특약 쓰면 환급 못 받는지 확인하세요",
+  "file": "20261218_2315_evening_월세_세액공제_금지_특약_쓰면_환급_못_받는지_확인하세요.mp4",
+  "video_id": "_gv_kU_3S10",
+  "cta": "save",
+  "publish_at": "2026-12-19T18:00:00+09:00",
+  "clips": [
+   "pixabay:41146",
+   "pixabay:349089",
+   "pixabay:198896",
+   "pixabay:40811",
+   "pixabay:172888",
+   "pixabay:198894",
+   "pixabay:42408",
+   "pixabay:89162"
+  ]
+ },
+ {
+  "date": "2026-12-18T23:33+09:00",
+  "slot": "night",
+  "category": "auction",
+  "topic": "경매 아파트 낙찰받고 좋아라 잔금까지 치렀는데 세입자가 버티며 '이것'을 내밀면 보증금 전액을 내가 다 물어줘야 하는 무서운 함정",
+  "title": "경매 낙찰후 보증금 몽땅 물어주는 무서운 함정",
+  "file": "20261218_2333_night_경매_낙찰후_보증금_몽땅_물어주는_무서운_함정.mp4",
+  "video_id": "Rh0uF3jl61Q",
+  "cta": "comment",
+  "publish_at": "2026-12-19T20:00:00+09:00",
+  "clips": [
+   "pixabay:169885",
+   "pixabay:145428",
+   "pixabay:72883",
+   "pixabay:272626",
+   "pixabay:85347",
+   "pixabay:50623",
+   "pixabay:142641",
+   "pixabay:202752"
+  ]
+ },
+ {
+  "date": "2026-12-18T23:48+09:00",
+  "slot": "late",
+  "category": "basics",
+  "topic": "대한민국 대법원 등기부등본을 100% 믿고 집 샀다가 전재산 날려도 국가가 1원도 책임지지 않는 기막힌 이유",
+  "title": "등기부등본 믿고 집 샀다 큰 피해 입는 이유",
+  "file": "20261218_2348_late_등기부등본_믿고_집_샀다_큰_피해_입는_이유.mp4",
+  "video_id": "MxA3wz3LUTk",
+  "cta": "none",
+  "publish_at": "2026-12-19T22:00:00+09:00",
+  "clips": [
+   "pixabay:236256",
+   "pixabay:329307",
+   "pixabay:215188",
+   "pixabay:21941",
+   "pixabay:138317",
+   "pixabay:206066",
+   "pixabay:216022",
+   "pixabay:64919",
+   "pixabay:256853"
+  ]
  }
 ]
