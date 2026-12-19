@@ -2569,5 +2569,68 @@
    "pixabay:10813",
    "pixabay:219787"
   ]
+ },
+ {
+  "date": "2026-12-19T22:58+09:00",
+  "slot": "evening",
+  "category": "tax",
+  "topic": "부모님한테 아파트 싸게 넘겨받았더니 국세청에서 '시세 차이'만큼 세금 폭탄 날리는 진짜 이유",
+  "title": "부모님 집 싸게 샀다가 세금 폭탄 맞는 이유",
+  "file": "20261219_2258_evening_부모님_집_싸게_샀다가_세금_폭탄_맞는_이유.mp4",
+  "video_id": "Tl9VGm2bX7s",
+  "cta": "comment",
+  "publish_at": "2026-12-20T18:00:00+09:00",
+  "clips": [
+   "pixabay:268447",
+   "pixabay:38919",
+   "pixabay:50629",
+   "pixabay:141435",
+   "pixabay:39892",
+   "pixabay:273921",
+   "pixabay:363823",
+   "pixabay:387861"
+  ]
+ },
+ {
+  "date": "2026-12-19T23:12+09:00",
+  "slot": "night",
+  "category": "land",
+  "topic": "남의 땅에 둘러싸여 집 못 짓는 '맹지'인데 옆에 작은 '도랑(구거)' 하나 끼고 있으면 땅값이 수직 상승하는 반전 이유",
+  "title": "토지 맹지인데도 땅값 뛰는 반전 비밀",
+  "file": "20261219_2312_night_토지_맹지인데도_땅값_뛰는_반전_비밀.mp4",
+  "video_id": "sPsfCpOpSkk",
+  "cta": "debate",
+  "publish_at": "2026-12-20T20:00:00+09:00",
+  "clips": [
+   "pixabay:167767",
+   "pixabay:226106",
+   "pixabay:215485",
+   "pixabay:95125",
+   "pixabay:40154",
+   "pixabay:49693",
+   "pixabay:137374",
+   "pixabay:214736"
+  ]
+ },
+ {
+  "date": "2026-12-19T23:23+09:00",
+  "slot": "late",
+  "category": "auction",
+  "topic": "경매 입찰표 쓸 때 '입찰가격' 칸에 0 하나 더 적었다가 보증금 수천만 원 1원도 못 돌려받고 몽땅 뜯기는 기막힌 이유",
+  "title": "경매 입찰표에 0 하나 더 썼을 때 벌어지는 참사",
+  "file": "20261219_2323_late_경매_입찰표에_0_하나_더_썼을_때_벌어지는_참사.mp4",
+  "video_id": "YUDOwpO2GfY",
+  "cta": "comment",
+  "publish_at": "2026-12-20T22:00:00+09:00",
+  "clips": [
+   "pixabay:50826",
+   "pixabay:198889",
+   "pixabay:4952",
+   "pixabay:114812",
+   "pixabay:268218",
+   "pixabay:26771",
+   "pixabay:83875",
+   "pixabay:219340"
+  ]
  }
 ]
