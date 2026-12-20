@@ -2653,5 +2653,65 @@
    "pixabay:154292",
    "pixabay:80724"
   ]
+ },
+ {
+  "date": "2026-12-20T23:10+09:00",
+  "slot": "evening",
+  "category": "tax",
+  "topic": "생애최초로 집 살 때 LTV 80% 풀로 받았다가 잔금 날 갑자기 대출 한도 수천만 원 깎여서 멘붕 오는 진짜 이유",
+  "title": "대출 한도 · LTV 80% 풀로 받았다가 잔금 날 깎이는 진짜 이유",
+  "file": "20261220_2310_evening_대출_한도_·_LTV_80%_풀로_받았다가_잔금_날_깎이는_진짜_이유.mp4",
+  "video_id": "5qQnlh_xwbw",
+  "cta": "none",
+  "publish_at": "2026-12-21T18:00:00+09:00",
+  "clips": [
+   "pixabay:47158",
+   "pixabay:16182",
+   "pixabay:120641",
+   "pixabay:395210",
+   "pixabay:348444",
+   "pixabay:203252",
+   "pixabay:169446"
+  ]
+ },
+ {
+  "date": "2026-12-20T23:28+09:00",
+  "slot": "night",
+  "category": "landlord",
+  "topic": "월세 1,000만 원 번다는 꼬마빌딩 건물주 통장에 실제로 남는 돈 까보면 충격받는 진짜 이유",
+  "title": "월세 1천만 원 건물주 통장에 남는 돈",
+  "file": "20261220_2328_night_월세_1천만_원_건물주_통장에_남는_돈.mp4",
+  "video_id": "HbTJ-Tfr5ys",
+  "cta": "comment",
+  "publish_at": "2026-12-21T20:00:00+09:00",
+  "clips": [
+   "pixabay:65306",
+   "pixabay:349086",
+   "pixabay:12438",
+   "pixabay:20266",
+   "pixabay:267742",
+   "pixabay:36702",
+   "pixabay:272516"
+  ]
+ },
+ {
+  "date": "2026-12-20T23:48+09:00",
+  "slot": "late",
+  "category": "subscription",
+  "topic": "전세 만기 전에 이사해야 할 때 집주인이 새 세입자 안 구해지면 복비 내주지 말아야 하는 법적 한 끗 차이",
+  "title": "전세 만기 전 이사할 때 복비 안 내는 법",
+  "file": "20261220_2348_late_전세_만기_전_이사할_때_복비_안_내는_법.mp4",
+  "video_id": "54I95G8gVEI",
+  "cta": "debate",
+  "publish_at": "2026-12-21T22:00:00+09:00",
+  "clips": [
+   "pixabay:64382",
+   "pixabay:87203",
+   "pixabay:34258",
+   "pixabay:106340",
+   "pixabay:172892",
+   "pixabay:267358",
+   "pixabay:264514"
+  ]
  }
 ]
