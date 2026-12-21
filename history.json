@@ -2734,5 +2734,67 @@
    "pixabay:151296",
    "pixabay:26536"
   ]
+ },
+ {
+  "date": "2026-12-22T04:52+09:00",
+  "slot": "evening",
+  "category": "land",
+  "topic": "내 땅인데 마음대로 못 짓는다고? 개발제한구역 풀릴 때만 노리는 땅 부자들의 진짜 비밀",
+  "title": "토지 투자 개발제한구역 풀릴 때만 노리면 늦습니다",
+  "file": "20261222_0452_evening_토지_투자_개발제한구역_풀릴_때만_노리면_늦습니다.mp4",
+  "video_id": "q1f4qrk6-04",
+  "cta": "subscribe",
+  "publish_at": "2026-12-22T18:00:00+09:00",
+  "clips": [
+   "pixabay:167768",
+   "pixabay:111204",
+   "pixabay:153460",
+   "pixabay:52890",
+   "pixabay:29884",
+   "pixabay:272519",
+   "pixabay:148493"
+  ]
+ },
+ {
+  "date": "2026-12-22T05:02+09:00",
+  "slot": "night",
+  "category": "auction",
+  "topic": "경매 아파트 낙찰받고 기분 좋게 법원 나왔는데 내 입찰서에 적힌 '이 한 글자' 때문에 낙찰이 무효가 되고 보증금까지 날리는 기막힌 이유",
+  "title": "경매 낙찰받고 보증금 날리는 치명적 실수",
+  "file": "20261222_0502_night_경매_낙찰받고_보증금_날리는_치명적_실수.mp4",
+  "video_id": "tHm9oTImY2Y",
+  "cta": "save",
+  "publish_at": "2026-12-22T20:00:00+09:00",
+  "clips": [
+   "pixabay:43593",
+   "pixabay:368623",
+   "pixabay:8256",
+   "pixabay:153461",
+   "pixabay:158618",
+   "pixabay:50627",
+   "pixabay:32503",
+   "pixabay:136854"
+  ]
+ },
+ {
+  "date": "2026-12-22T05:11+09:00",
+  "slot": "late",
+  "category": "landlord",
+  "topic": "꼬마빌딩 건물주들이 건물 옥상에 이동통신사 '기지국 안테나'를 어떻게든 달려고 안달이 나는 숨은 이유",
+  "title": "꼬마빌딩 옥상에 안테나 달려는 이유",
+  "file": "20261222_0511_late_꼬마빌딩_옥상에_안테나_달려는_이유.mp4",
+  "video_id": "NOFopMHRkdY",
+  "cta": "comment",
+  "publish_at": "2026-12-22T22:00:00+09:00",
+  "clips": [
+   "pixabay:118267",
+   "pixabay:219130",
+   "pixabay:120177",
+   "pixabay:94979",
+   "pixabay:64248",
+   "pixabay:150771",
+   "pixabay:290616",
+   "pixabay:88195"
+  ]
  }
 ]
