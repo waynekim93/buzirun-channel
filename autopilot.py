@@ -1,7 +1,7 @@
 """부지런 채널 완전 자동: 주제 선정(디스코드 아이디어 우선) → 사실 확인 → 대본 → 영상 → 예약 업로드 → 기록.
 투게독(togedog-channel) 코드를 복사해 고친 것 — 투게독과 저장소 · 계정 · 비밀값 모두 따로.
 
-  python autopilot.py --schedule        # 예약 대기열 채우기 (12:00 / 18:00 / 20:00 / 22:00 KST) — 자동 실행은 이것
+  python autopilot.py --schedule        # 예약 대기열 채우기 (12:00 / 20:00 / 22:00 KST) — 자동 실행은 이것
   python autopilot.py --plan            # 만들 회차 수만 출력
   python autopilot.py --no-upload       # 업로드 없이 1편 시험 제작
   python autopilot.py --category tax --topic "..."   # 카테고리 · 주제 지정
@@ -120,7 +120,8 @@ FINAL_HOOKS = ["구독하고 기본 부동산 상식 배워가요", "구독하�
                "구독하면 매일 부동산 상식 하나씩 배워가요", "구독하고 쉬운 부동산 상식 매일 배워가요",
                "구독하고 부동산 상식 부지런히 배워가요"]
 # 유튜브 예약 공개 시각 (KST) — 사용자 11/30 결정 12:00 / 18:00 / 20:00 / 22:00
-PUBLISH_TIMES = {"noon": (12, 0), "evening": (18, 0), "night": (20, 0), "late": (22, 0)}
+# → 12/22 하루 3편으로: 최근 30일 평균이 가장 낮던 18시 폐지
+PUBLISH_TIMES = {"noon": (12, 0), "night": (20, 0), "late": (22, 0)}
 HORIZON = timedelta(hours=26)    # 이 시간 안에 공개될 회차만 미리 만듦
 LEAD = timedelta(minutes=25)     # 1편 제작·업로드 여유
 SECONDS = 35                     # 쇼츠는 끝까지 보는 비율이 노출에 중요 — 35초 안팎
