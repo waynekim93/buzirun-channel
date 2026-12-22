@@ -2815,5 +2815,47 @@
    "pixabay:137257",
    "pixabay:201281"
   ]
+ },
+ {
+  "date": "2026-12-23T05:00+09:00",
+  "slot": "night",
+  "category": "land",
+  "topic": "시골 땅 샀는데 남의 조상 무덤 발견했다고 함부로 팠다간 전과자 되는 '분묘기지권'의 진실",
+  "title": "토지 사서 남의 무덤 함부로 팠다간 전과자 됩니다",
+  "file": "20261223_0500_night_토지_사서_남의_무덤_함부로_팠다간_전과자_됩니다.mp4",
+  "video_id": "VUeCAD8W6mA",
+  "cta": "subscribe",
+  "publish_at": "2026-12-23T20:00:00+09:00",
+  "clips": [
+   "pixabay:217757",
+   "pixabay:91641",
+   "pixabay:161630",
+   "pixabay:133996",
+   "pixabay:121871",
+   "pixabay:225360",
+   "pixabay:97838",
+   "pixabay:140587"
+  ]
+ },
+ {
+  "date": "2026-12-23T05:12+09:00",
+  "slot": "late",
+  "category": "auction",
+  "topic": "스마트폰 온비드 공매가 법원 경매보다 낙찰 후 명도할 때 10배는 피 말리는 결정적 이유",
+  "title": "공매 낙찰받고 문 못 여는 이유",
+  "file": "20261223_0512_late_공매_낙찰받고_문_못_여는_이유.mp4",
+  "video_id": "B8Bb8G7KlWs",
+  "cta": "debate",
+  "publish_at": "2026-12-23T22:00:00+09:00",
+  "clips": [
+   "pixabay:89980",
+   "pixabay:32836",
+   "pixabay:125778",
+   "pixabay:45303",
+   "pixabay:112401",
+   "pixabay:143158",
+   "pixabay:98176",
+   "pixabay:303664"
+  ]
  }
 ]
