@@ -90,7 +90,7 @@ CATEGORIES["basics"] = (
 CATEGORIES["quiz"] = (
     "부동산 상식 퀴즈 — 헷갈리기 쉬운 부동산 상식 하나를 O/X나 질문으로 (예: 전용 84제곱미터는 몇 평일까? · 전세 계약도 확정일자만 받으면 끝일까? · 아파트 1층이 더 싼 진짜 이유는?)",
     "이 영상은 퀴즈 형식 (위 '핵심 3가지' 구성 대신): 첫 문장은 질문 하나를 또렷하게 (O/X 또는 짧은 질문), "
-    "둘째 문장은 '3초 안에 맞혀 보세요!'처럼 생각할 틈, 그다음 정답을 한 문장으로 시원하게 공개, "
+    "둘째 문장은 '3초 드릴게요!'처럼 두세 단어로 아주 짧게 생각할 틈 (길게 끌면 이 구간에서 시청자가 떠남), 그다음 정답을 한 문장으로 시원하게 공개, "
     "이어서 왜 그런지 원리 · 사람들이 흔히 틀리는 포인트 1~2개, 마지막 두 문장은 한 줄 정리 + 아래 (마무리) 지시. "
     "확실한 사실만 문제로, 숫자가 애매하면 숫자 없는 문제로. 투자 권유 금지. "
     "제목은 검색어를 앞에 둔 질문형 (예: '전세 확정일자, 이것만 받으면 끝일까?').",
@@ -100,19 +100,20 @@ LABELS = {"subscription": "청약·전월세", "contract": "계약·매매 상�
           "commercial": "건물·상가", "land": "토지", "auction": "경매·공매",
           "landlord": "건물주의 세계", "trivia": "부동산 잡학", "basics": "쉬운 부동산 상식",
           "quiz": "부동산 퀴즈"}
+# 12/22 분석: 상가는 조회 저조 → 1. 청약은 조회는 들쭉날쭉하지만 구독 전환 최고 → 2. 잡학은 구독 전환 최저 → 3
 SLOTS = {
     "noon": ("점심 12시. 점심시간에 잠깐 쉬며 가볍게 보는 직장인들",
-             {"subscription": 1, "contract": 2, "tax": 2, "commercial": 1, "land": 1, "auction": 2,
-              "landlord": 3, "trivia": 4, "basics": 4, "quiz": 4}),
+             {"subscription": 2, "contract": 3, "tax": 2, "commercial": 1, "land": 1, "auction": 2,
+              "landlord": 3, "trivia": 3, "basics": 4, "quiz": 4}),
     "evening": ("저녁 6시. 퇴근길에 재테크 공부하는 사람들",
                 {"subscription": 3, "contract": 2, "tax": 2, "commercial": 2, "land": 2, "auction": 3,
                  "landlord": 2, "trivia": 2, "basics": 3}),
     "night": ("밤 8시. 저녁 먹고 폰으로 부동산 공부하는 사람들",
-              {"subscription": 1, "contract": 2, "tax": 3, "commercial": 1, "land": 2, "auction": 3,
-               "landlord": 3, "trivia": 4, "basics": 4, "quiz": 3}),
+              {"subscription": 2, "contract": 3, "tax": 3, "commercial": 1, "land": 2, "auction": 3,
+               "landlord": 3, "trivia": 3, "basics": 4, "quiz": 3}),
     "late": ("밤 10시. 잠들기 전 집에서 여유 있게 부동산 공부하는 사람들 · 투자 관심층",
-             {"subscription": 1, "contract": 1, "tax": 3, "commercial": 1, "land": 2, "auction": 3,
-              "landlord": 3, "trivia": 4, "basics": 4, "quiz": 3}),
+             {"subscription": 2, "contract": 2, "tax": 3, "commercial": 1, "land": 2, "auction": 3,
+              "landlord": 3, "trivia": 3, "basics": 4, "quiz": 3}),
 }
 BASE_TAGS = ["부동산", "재테크", "내집마련", "부동산공부", "부동산상식", "부지런", "Shorts"]
 SUBSCRIBE = "https://www.youtube.com/@buzirun?sub_confirmation=1"
