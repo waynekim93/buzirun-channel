@@ -23,7 +23,7 @@ KST = timezone(timedelta(hours=9))
 HISTORY = Path(__file__).resolve().parent / "history.json"
 MAX_LOG = 150
 LABELS = {"subscription": "청약·전월세", "contract": "계약·매매 상식", "tax": "세금·정책", "commercial": "건물·상가",
-          "land": "토지", "auction": "경매·공매", "landlord": "건물주의 세계", "trivia": "부동산 잡학"}
+          "land": "토지", "auction": "경매·공매", "landlord": "건물주의 세계", "trivia": "부동산 잡학", "basics": "쉬운 부동산 상식", "quiz": "부동산 퀴즈"}
 DEPTS = ("idea", "plan", "script", "review", "voice", "footage", "edit", "publish")
 _state = None
 

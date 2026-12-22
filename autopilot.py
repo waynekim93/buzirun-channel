@@ -86,22 +86,33 @@ CATEGORIES["basics"] = (
     "연도 · 숫자가 확실하지 않으면 빼고 이야기 흐름으로. 투자 권유 금지.",
     "친절한 선생님처럼 쉽고 또렷하게, 차분하지만 지루하지 않게",
     ["부동산상식", "전세", "부동산기초", "내집마련"], "초보")
+# 12/22 사장님: 주제 안에서 상식 · 퀴즈 콘텐츠 더 많이 (30일 분석: 잡학 · 기초가 상위)
+CATEGORIES["quiz"] = (
+    "부동산 상식 퀴즈 — 헷갈리기 쉬운 부동산 상식 하나를 O/X나 질문으로 (예: 전용 84제곱미터는 몇 평일까? · 전세 계약도 확정일자만 받으면 끝일까? · 아파트 1층이 더 싼 진짜 이유는?)",
+    "이 영상은 퀴즈 형식 (위 '핵심 3가지' 구성 대신): 첫 문장은 질문 하나를 또렷하게 (O/X 또는 짧은 질문), "
+    "둘째 문장은 '3초 안에 맞혀 보세요!'처럼 생각할 틈, 그다음 정답을 한 문장으로 시원하게 공개, "
+    "이어서 왜 그런지 원리 · 사람들이 흔히 틀리는 포인트 1~2개, 마지막 두 문장은 한 줄 정리 + 아래 (마무리) 지시. "
+    "확실한 사실만 문제로, 숫자가 애매하면 숫자 없는 문제로. 투자 권유 금지. "
+    "제목은 검색어를 앞에 둔 질문형 (예: '전세 확정일자, 이것만 받으면 끝일까?').",
+    "퀴즈 진행자처럼 시원시원하고 궁금하게, 정답에서 힘 있게",
+    ["부동산퀴즈", "부동산상식", "내집마련", "재테크"], "재미")
 LABELS = {"subscription": "청약·전월세", "contract": "계약·매매 상식", "tax": "세금·정책",
           "commercial": "건물·상가", "land": "토지", "auction": "경매·공매",
-          "landlord": "건물주의 세계", "trivia": "부동산 잡학", "basics": "쉬운 부동산 상식"}
+          "landlord": "건물주의 세계", "trivia": "부동산 잡학", "basics": "쉬운 부동산 상식",
+          "quiz": "부동산 퀴즈"}
 SLOTS = {
     "noon": ("점심 12시. 점심시간에 잠깐 쉬며 가볍게 보는 직장인들",
-             {"subscription": 3, "contract": 2, "tax": 2, "commercial": 1, "land": 1, "auction": 2,
-              "landlord": 3, "trivia": 3, "basics": 4}),
+             {"subscription": 1, "contract": 2, "tax": 2, "commercial": 1, "land": 1, "auction": 2,
+              "landlord": 3, "trivia": 4, "basics": 4, "quiz": 4}),
     "evening": ("저녁 6시. 퇴근길에 재테크 공부하는 사람들",
                 {"subscription": 3, "contract": 2, "tax": 2, "commercial": 2, "land": 2, "auction": 3,
                  "landlord": 2, "trivia": 2, "basics": 3}),
     "night": ("밤 8시. 저녁 먹고 폰으로 부동산 공부하는 사람들",
-              {"subscription": 3, "contract": 2, "tax": 2, "commercial": 2, "land": 2, "auction": 3,
-               "landlord": 3, "trivia": 3, "basics": 4}),
+              {"subscription": 1, "contract": 2, "tax": 3, "commercial": 1, "land": 2, "auction": 3,
+               "landlord": 3, "trivia": 4, "basics": 4, "quiz": 3}),
     "late": ("밤 10시. 잠들기 전 집에서 여유 있게 부동산 공부하는 사람들 · 투자 관심층",
-             {"subscription": 3, "contract": 1, "tax": 2, "commercial": 2, "land": 2, "auction": 3,
-              "landlord": 3, "trivia": 3, "basics": 4}),
+             {"subscription": 1, "contract": 1, "tax": 3, "commercial": 1, "land": 2, "auction": 3,
+              "landlord": 3, "trivia": 4, "basics": 4, "quiz": 3}),
 }
 BASE_TAGS = ["부동산", "재테크", "내집마련", "부동산공부", "부동산상식", "부지런", "Shorts"]
 SUBSCRIBE = "https://www.youtube.com/@buzirun?sub_confirmation=1"
@@ -166,6 +177,33 @@ def pending_slots(now: datetime, history: list[dict]) -> list[tuple[str, datetim
     return [(slot, at) for i, (slot, at) in enumerate(todo) if at - now > LEAD * (i + 1)]
 
 
+_TOP: list[str] | None = None
+
+
+def top_titles(history: list[dict], n: int = 8) -> list[str]:
+    """최근 공개 영상 중 조회수 상위 n개 제목 — 주제 고를 때 '이런 방향' 참고용 (한 번 실행에 한 번만 조회).
+    못 가져오면 빈 목록 (제작은 그대로 진행)."""
+    global _TOP
+    if _TOP is not None:
+        return _TOP
+    _TOP = []
+    try:
+        from googleapiclient.discovery import build
+        from youtube_uploader import get_credentials
+        vids = [h for h in history[-150:] if h.get("video_id") and h.get("category") != "play"]
+        yt = build("youtube", "v3", credentials=get_credentials(CHANNEL))
+        views = {}
+        ids = [h["video_id"] for h in vids]
+        for i in range(0, len(ids), 50):
+            for it in yt.videos().list(part="statistics", id=",".join(ids[i:i + 50])).execute().get("items", []):
+                views[it["id"]] = int(it["statistics"].get("viewCount", 0))
+        vids = sorted((h for h in vids if views.get(h["video_id"])), key=lambda h: views[h["video_id"]], reverse=True)
+        _TOP = [f"{h['title']} (조회수 {views[h['video_id']]:,})" for h in vids[:n]]
+    except Exception as e:
+        print(f"  (잘 된 영상 목록 못 가져옴 — 없이 진행: {str(e)[:120]})")
+    return _TOP
+
+
 def run_once(slot: str, topic: str | None, upload: bool, privacy: str, category: str | None = None,
              publish_at: datetime | None = None) -> dict:
     from ideas import next_idea
@@ -194,7 +232,7 @@ def run_once(slot: str, topic: str | None, upload: bool, privacy: str, category:
         topic = pick_topic(PROFILE, f"{SLOTS[slot][0]}\n이번 카테고리: {cat_desc}\n"
                            "새 시청자 유입이 목표: 사람들이 유튜브에서 실제로 많이 검색하는 고민 "
                            "(전세 보증금 · 청약 당첨 · 첫 집 대출 · 양도세 · 경매 입문 · 상가 공실 등)과 바로 연결되는 주제로",
-                           [h["topic"] for h in history])
+                           [t for h in history for t in (h.get("topic"), h.get("title")) if t], top_titles(history))
     print(f"▶ [{slot}/{category}] 주제: {topic}")
     report("plan", f"주제 확정: {topic}", "gemini", topic=topic)
     report("script", "카피 쓰기 시작합니다 ✍️", "gemini", stage="script")
