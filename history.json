@@ -2878,5 +2878,47 @@
    "pixabay:29730",
    "pixabay:169445"
   ]
+ },
+ {
+  "date": "2026-12-24T04:39+09:00",
+  "slot": "night",
+  "category": "quiz",
+  "topic": "\"새 세입자 들어와야 보증금 준다\"는 집주인 말, 법적으로 맞을까? [부동산 상식 O/X 퀴즈]",
+  "title": "전세 보증금 반환, 새 세입자 와야 줄까?",
+  "file": "20261224_0439_night_전세_보증금_반환,_새_세입자_와야_줄까.mp4",
+  "video_id": "XqQkHSGjszo",
+  "cta": "debate",
+  "publish_at": "2026-12-24T20:00:00+09:00",
+  "clips": [
+   "pixabay:131764",
+   "pixabay:65736",
+   "pixabay:151255",
+   "pixabay:225947",
+   "pixabay:2338",
+   "pixabay:26972",
+   "pixabay:181114",
+   "pixabay:182237"
+  ]
+ },
+ {
+  "date": "2026-12-24T04:52+09:00",
+  "slot": "late",
+  "category": "contract",
+  "topic": "아파트 사고 복비(중개수수료) 낼 때 현금영수증에 '주민등록번호' 안 적어두면 나중에 집 팔 때 양도세 1원도 못 아끼는 이유",
+  "title": "양도세 복비 현금영수증 이것 안 적으면 손해봅니다",
+  "file": "20261224_0452_late_양도세_복비_현금영수증_이것_안_적으면_손해봅니다.mp4",
+  "video_id": "ZdIoKRDZE8o",
+  "cta": "comment",
+  "publish_at": "2026-12-24T22:00:00+09:00",
+  "clips": [
+   "pixabay:21117",
+   "pixabay:31392",
+   "pixabay:363831",
+   "pixabay:183451",
+   "pixabay:21233",
+   "pixabay:73144",
+   "pixabay:46479",
+   "pixabay:152798"
+  ]
  }
 ]
