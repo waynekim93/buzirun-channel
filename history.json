@@ -3005,5 +3005,47 @@
    "pixabay:210642",
    "pixabay:108522"
   ]
+ },
+ {
+  "date": "2026-12-26T04:31+09:00",
+  "slot": "night",
+  "category": "trivia",
+  "topic": "옛날 아파트엔 왜 '4동'과 '4호' 라인이 통째로 증발했을까? 아파트 동·호수에 숨겨진 숫자 규칙",
+  "title": "아파트 4동이 통째로 사라진 진짜 이유",
+  "file": "20261226_0431_night_아파트_4동이_통째로_사라진_진짜_이유.mp4",
+  "video_id": "TfdbChZS1-M",
+  "cta": "comment",
+  "publish_at": "2026-12-26T20:00:00+09:00",
+  "clips": [
+   "pixabay:152525",
+   "pixabay:390432",
+   "pixabay:115904",
+   "pixabay:226630",
+   "pixabay:90987",
+   "pixabay:320745",
+   "pixabay:214965",
+   "pixabay:153495"
+  ]
+ },
+ {
+  "date": "2026-12-26T04:46+09:00",
+  "slot": "late",
+  "category": "contract",
+  "topic": "아파트 매매 계약서에 '현 시설물 상태 계약' 써있으면 이사 후 천장 누수 터져도 집주인한테 수리비 1원도 못 받는다? [부동산 O/X 퀴즈]",
+  "title": "아파트 매매 누수 수리비 못 받는다?",
+  "file": "20261226_0446_late_아파트_매매_누수_수리비_못_받는다.mp4",
+  "video_id": "vN8rniUuR9E",
+  "cta": "subscribe",
+  "publish_at": "2026-12-26T22:00:00+09:00",
+  "clips": [
+   "pixabay:50042",
+   "pixabay:124251",
+   "pixabay:365983",
+   "pixabay:139802",
+   "pixabay:85340",
+   "pixabay:159455",
+   "pixabay:112403",
+   "pixabay:87197"
+  ]
  }
 ]
