@@ -3068,5 +3068,46 @@
    "pixabay:82130",
    "pixabay:68792"
   ]
+ },
+ {
+  "date": "2026-12-27T03:16+09:00",
+  "slot": "night",
+  "category": "quiz",
+  "topic": "주거용 오피스텔 한 채 갖고 있으면 아파트 청약 넣을 때 유주택자일까, 무주택자일까? [청약 자격 O/X 퀴즈]",
+  "title": "오피스텔 있으면 청약 무주택자일까?",
+  "file": "20261227_0316_night_오피스텔_있으면_청약_무주택자일까.mp4",
+  "video_id": "oKHe63jCW0A",
+  "cta": "debate",
+  "publish_at": "2026-12-27T20:00:00+09:00",
+  "clips": [
+   "pixabay:27024",
+   "pixabay:178664",
+   "pixabay:154294",
+   "pixabay:91848",
+   "pixabay:108912",
+   "pixabay:164985",
+   "pixabay:86773",
+   "pixabay:29903"
+  ]
+ },
+ {
+  "date": "2026-12-27T03:28+09:00",
+  "slot": "late",
+  "category": "subscription",
+  "topic": "신혼부부 특공 vs 생애최초 특공, 둘 다 자격 될 때 어디 넣어야 당첨 확률이 훨씬 높을까? [청약 비교 A vs B]",
+  "title": "청약 특공 신혼 vs 생애최초 어디가 유리할까",
+  "file": "20261227_0328_late_청약_특공_신혼_vs_생애최초_어디가_유리할까.mp4",
+  "video_id": "f8hcMQk1ZC0",
+  "cta": "subscribe",
+  "publish_at": "2026-12-27T22:00:00+09:00",
+  "clips": [
+   "pixabay:2116",
+   "pixabay:205216",
+   "pixabay:76889",
+   "pixabay:389491",
+   "pixabay:136265",
+   "pixabay:138959",
+   "pixabay:21120"
+  ]
  }
 ]
