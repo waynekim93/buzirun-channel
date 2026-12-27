@@ -3130,5 +3130,46 @@
    "pixabay:204526",
    "pixabay:143861"
   ]
+ },
+ {
+  "date": "2026-12-28T03:36+09:00",
+  "slot": "night",
+  "category": "contract",
+  "topic": "아파트 매매 계약 후 집값 오를까 봐 중도금 기일 전에 미리 입금하면 집주인의 계약 파기 막을 수 있을까? [매매 상식 O/X]",
+  "title": "아파트 매매 중도금 미리 내면 계약 파기 막을까",
+  "file": "20261228_0336_night_아파트_매매_중도금_미리_내면_계약_파기_막을까.mp4",
+  "video_id": "aEvgANqfMjc",
+  "cta": "comment",
+  "publish_at": "2026-12-28T20:00:00+09:00",
+  "clips": [
+   "pixabay:169316",
+   "pixabay:138541",
+   "pixabay:32853",
+   "pixabay:251222",
+   "pixabay:164013",
+   "pixabay:215270",
+   "pixabay:68820",
+   "pixabay:14681"
+  ]
+ },
+ {
+  "date": "2026-12-28T03:50+09:00",
+  "slot": "late",
+  "category": "tax",
+  "topic": "부부 공동명의가 무조건 세금 아낀다? 집 살 때 명의 하나로 세금 수백만 원 갈리는 진짜 차이 [단독명의 vs 공동명의]",
+  "title": "양도세 · 종부세 부부 공동명의 세금 함정",
+  "file": "20261228_0350_late_양도세_·_종부세_부부_공동명의_세금_함정.mp4",
+  "video_id": "ab7f6XsFlto",
+  "cta": "subscribe",
+  "publish_at": "2026-12-28T22:00:00+09:00",
+  "clips": [
+   "pixabay:215290",
+   "pixabay:315551",
+   "pixabay:48403",
+   "pixabay:141192",
+   "pixabay:172681",
+   "pixabay:32021",
+   "pixabay:85278"
+  ]
  }
 ]
