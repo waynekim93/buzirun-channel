@@ -3192,5 +3192,48 @@
    "pixabay:160699",
    "pixabay:92010"
   ]
+ },
+ {
+  "date": "2026-12-29T08:28+09:00",
+  "slot": "night",
+  "category": "tax",
+  "topic": "아파트 살 때 잔금일을 '5월 31일'로 할까, '6월 2일'로 할까? 하루 차이로 1년 치 세금 덤터기 쓰는 반전 기준 [잔금일 A vs B]",
+  "title": "보유세 잔금일 5월 31일 6월 2일 차이",
+  "file": "20261229_0828_night_보유세_잔금일_5월_31일_6월_2일_차이.mp4",
+  "video_id": "a_RNEZN3rYw",
+  "cta": "comment",
+  "publish_at": "2026-12-29T20:00:00+09:00",
+  "clips": [
+   "pixabay:29840",
+   "pixabay:127341",
+   "pixabay:87200",
+   "pixabay:214847",
+   "pixabay:73531",
+   "pixabay:291427",
+   "pixabay:171044",
+   "pixabay:262493"
+  ]
+ },
+ {
+  "date": "2026-12-29T08:36+09:00",
+  "slot": "late",
+  "category": "quiz",
+  "topic": "\"전세는 세입자가 고치고 월세는 집주인이 고친다?\" 한겨울 보일러 터졌을 때 수리비의 진실 [부동산 상식 O/X]",
+  "title": "보일러 수리비, 전세 세입자가 내야 할까?",
+  "file": "20261229_0836_late_보일러_수리비,_전세_세입자가_내야_할까.mp4",
+  "video_id": "4LyXbgk6JL0",
+  "cta": "debate",
+  "publish_at": "2026-12-29T22:00:00+09:00",
+  "clips": [
+   "pixabay:184150",
+   "pixabay:43295",
+   "pixabay:84005",
+   "pixabay:128649",
+   "pixabay:47215",
+   "pixabay:113",
+   "pixabay:44723",
+   "pixabay:50015",
+   "pixabay:175401"
+  ]
  }
 ]
