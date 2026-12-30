@@ -3321,5 +3321,47 @@
    "pixabay:126337",
    "pixabay:277066"
   ]
+ },
+ {
+  "date": "2026-12-31T05:26+09:00",
+  "slot": "night",
+  "category": "quiz",
+  "topic": "가계약금 보내고 24시간 안에 취소하면 전액 돌려받을 수 있다? 계약금 반환의 진실 [부동산 상식 O/X]",
+  "title": "가계약금 24시간 내 취소하면 돌려받을까?",
+  "file": "20261231_0526_night_가계약금_24시간_내_취소하면_돌려받을까.mp4",
+  "video_id": "Y-LsZ7aFlRg",
+  "cta": "subscribe",
+  "publish_at": "2026-12-31T20:00:00+09:00",
+  "clips": [
+   "pixabay:154835",
+   "pixabay:172491",
+   "pixabay:144732",
+   "pixabay:4878",
+   "pixabay:119195",
+   "pixabay:112397",
+   "pixabay:46474",
+   "pixabay:136261"
+  ]
+ },
+ {
+  "date": "2026-12-31T05:37+09:00",
+  "slot": "late",
+  "category": "basics",
+  "topic": "아파트 분양 전단지 속 '전용면적'과 '공급면적' 차이 모르고 계약했다가 생각보다 좁아서 놀라는 이유 [부동산 용어 쉬운 풀이]",
+  "title": "아파트 분양 34평 샀는데 왜 좁을까",
+  "file": "20261231_0537_late_아파트_분양_34평_샀는데_왜_좁을까.mp4",
+  "video_id": "tSr_mmhtCWk",
+  "cta": "save",
+  "publish_at": "2026-12-31T22:00:00+09:00",
+  "clips": [
+   "pixabay:162880",
+   "pixabay:307864",
+   "pixabay:217032",
+   "pixabay:185299",
+   "pixabay:54165",
+   "pixabay:209451",
+   "pixabay:735",
+   "pixabay:29684"
+  ]
  }
 ]
